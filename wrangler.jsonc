@@ -120,9 +120,8 @@
 
     // ---------- PRODUCTION ----------
     // Custom domain, dedicated KV, and the Secrets Store binding that
-    // holds SESSION_SECRET. `resolveSessionSecret` falls back to
-    // `SESSION_SECRET_DEV` from `.dev.vars` when the store is unavailable
-    // (local dev / preview without a store configured).
+    // holds SESSION_SECRET. Local runs without `--env` read SESSION_SECRET
+    // as a plain string from `.dev.vars`.
     //
     // Create the store + secret once per account via:
     //   pnpm exec wrangler secrets-store store create parqet-beer --remote
