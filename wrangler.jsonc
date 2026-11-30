@@ -85,7 +85,9 @@
         // Plain var, not a Secrets Store binding: `resolveSessionSecret`
         // takes the string branch. Deliberately committed — it only ever
         // encrypts throwaway sessions on localhost. Must stay >= 32 bytes,
-        // else `deriveKey` throws (auth.ts).
+        // else `deriveKey` throws (auth.ts). Without a `.dev.vars.e2e`,
+        // `wrangler dev --env e2e` also loads `.dev.vars`, whose
+        // SESSION_SECRET and PARQET_CLIENT_ID override these values locally.
         "SESSION_SECRET": "e2e-only-session-secret-not-a-real-credential",
         "PARQET_AUTHORIZE_URL": "https://localhost:4173/__e2e__/authorize",
         "PARQET_TOKEN_URL": "https://localhost:4173/__e2e__/token",
