@@ -28,11 +28,6 @@ declare global {
       // still provides it as a plain string, so accept both and normalise
       // through `resolveSessionSecret` in `#lib/server/auth`.
       SESSION_SECRET: string | SecretsStoreSecret;
-      // Local-dev fallback sourced from `.dev.vars`. The Secrets Store
-      // binding shadows any same-named `.dev.vars` entry locally, so we
-      // expose the dev-only secret under a separate key that
-      // `resolveSessionSecret` picks up when the emulator call fails.
-      SESSION_SECRET_DEV?: string;
       ENVIRONMENT: string;
       // Frankfurter base URL override; unset in prod, the e2e mock in e2e.
       FX_API_URL?: string;

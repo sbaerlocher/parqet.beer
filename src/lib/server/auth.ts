@@ -88,25 +88,14 @@ const MIN_SESSION_SECRET_BYTES = 32;
  * Consumers should always route through this helper so new storage backends
  * can be added in one place.
  *
- * Local dev quirk: Wrangler's `vite dev` always wraps `env.SESSION_SECRET`
- * as a `SecretsStoreSecret` proxy because of the `secrets_store_secrets`
- * binding in `wrangler.jsonc`, but the emulator store is empty so `.get()`
- * throws. As a fallback we read `env.SESSION_SECRET_DEV` from `.dev.vars`,
- * which only exists locally.
+ * Only `env.production` binds the Secrets Store. Local runs (`pnpm dev`,
+ * `pnpm preview`, e2e) use the top-level or `env.e2e` config and get a plain
+ * string from `.dev.vars` or `vars`. A failing `.get()` propagates.
  */
 export async function resolveSessionSecret(env: Cloudflare.Env): Promise<string> {
   const secret = env.SESSION_SECRET;
   if (typeof secret === 'string') return secret;
-
-  try {
-    return await secret.get();
-  } catch (err) {
-    const devOverride = env.SESSION_SECRET_DEV;
-    if (typeof devOverride === 'string' && devOverride.length > 0) {
-      return devOverride;
-    }
-    throw err;
-  }
+  return secret.get();
 }
 
 async function deriveKey(secret: string): Promise<Uint8Array> {

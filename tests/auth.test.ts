@@ -63,26 +63,9 @@ describe('resolveSessionSecret', () => {
     expect(result).toBe('store-secret');
   });
 
-  it('falls back to SESSION_SECRET_DEV when .get() throws', async () => {
-    const env = {
-      SESSION_SECRET: { get: vi.fn().mockRejectedValue(new Error('empty store')) },
-      SESSION_SECRET_DEV: 'dev-fallback-secret',
-    } as unknown as Cloudflare.Env;
-    const result = await resolveSessionSecret(env);
-    expect(result).toBe('dev-fallback-secret');
-  });
-
-  it('re-throws when .get() fails and no dev override exists', async () => {
+  it('re-throws when .get() fails', async () => {
     const env = {
       SESSION_SECRET: { get: vi.fn().mockRejectedValue(new Error('no secret')) },
-    } as unknown as Cloudflare.Env;
-    await expect(resolveSessionSecret(env)).rejects.toThrow('no secret');
-  });
-
-  it('re-throws when dev override is empty string', async () => {
-    const env = {
-      SESSION_SECRET: { get: vi.fn().mockRejectedValue(new Error('no secret')) },
-      SESSION_SECRET_DEV: '',
     } as unknown as Cloudflare.Env;
     await expect(resolveSessionSecret(env)).rejects.toThrow('no secret');
   });

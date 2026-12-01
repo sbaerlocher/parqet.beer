@@ -8,7 +8,6 @@ PARQET_CLIENT_ID=your-parqet-client-id-here
 #   openssl rand -base64 32
 # Minimum 32 bytes. Never commit this file.
 #
-# In production this is bound via the Cloudflare Secrets Store (see
-# wrangler.jsonc). The local Wrangler emulator does not populate that
-# binding, so `resolveSessionSecret` falls back to this variable.
-SESSION_SECRET_DEV=replace-with-32-plus-bytes-of-randomness
+# Local runs read it as a plain string from this file. Production binds
+# it via the Cloudflare Secrets Store instead (see wrangler.jsonc).
+SESSION_SECRET=replace-with-32-plus-bytes-of-randomness

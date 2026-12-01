@@ -85,7 +85,9 @@
         // Plain var, not a Secrets Store binding: `resolveSessionSecret`
         // takes the string branch. Deliberately committed — it only ever
         // encrypts throwaway sessions on localhost. Must stay >= 32 bytes,
-        // else `deriveKey` throws (auth.ts).
+        // else `deriveKey` throws (auth.ts). Without a `.dev.vars.e2e`,
+        // `wrangler dev --env e2e` also loads `.dev.vars`, whose
+        // SESSION_SECRET and PARQET_CLIENT_ID override these values locally.
         "SESSION_SECRET": "e2e-only-session-secret-not-a-real-credential",
         "PARQET_AUTHORIZE_URL": "https://localhost:4173/__e2e__/authorize",
         "PARQET_TOKEN_URL": "https://localhost:4173/__e2e__/token",
@@ -120,9 +122,8 @@
 
     // ---------- PRODUCTION ----------
     // Custom domain, dedicated KV, and the Secrets Store binding that
-    // holds SESSION_SECRET. `resolveSessionSecret` falls back to
-    // `SESSION_SECRET_DEV` from `.dev.vars` when the store is unavailable
-    // (local dev / preview without a store configured).
+    // holds SESSION_SECRET. Local runs without `--env` read SESSION_SECRET
+    // as a plain string from `.dev.vars`.
     //
     // Create the store + secret once per account via:
     //   pnpm exec wrangler secrets-store store create parqet-beer --remote
