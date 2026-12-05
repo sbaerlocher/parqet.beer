@@ -38,7 +38,7 @@
     "@eslint/js": "10.0.1",
     "@playwright/test": "1.65.2",
     "@resvg/resvg-js": "2.6.2",
-    "@sveltejs/adapter-cloudflare": "8.0.4",
+    "@sveltejs/adapter-cloudflare": "9.0.0",
     "@sveltejs/kit": "3.4.1",
     "@sveltejs/vite-plugin-svelte": "7.3.2",
     "@tailwindcss/vite": "4.3.5",
