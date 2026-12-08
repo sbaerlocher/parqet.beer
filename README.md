@@ -1,6 +1,6 @@
 # parqet.beer
 
-![CI](https://github.com/sbaerlocher/parqet.beer/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/sbaerlocher/parqet.beer/actions/workflows/pull-request.yml/badge.svg)
 ![License](https://img.shields.io/badge/license-MIT-blue)
 ![Renovate](https://img.shields.io/badge/renovate-enabled-brightgreen)
 
@@ -76,15 +76,17 @@ Then open `http://localhost:5173` in your browser.
 
 ### Environment Variables
 
-| Variable           | Description                                          |
-| ------------------ | ---------------------------------------------------- |
-| `PARQET_CLIENT_ID` | OAuth App Client ID from the Parqet Developer Portal |
-| `SESSION_SECRET`   | 32+ byte random secret for JWE session cookies       |
+| Variable           | Description                                                                                                   |
+| ------------------ | ------------------------------------------------------------------------------------------------------------- |
+| `PARQET_CLIENT_ID` | Public OAuth client ID for PKCE from the Parqet Developer Portal                                              |
+| `SESSION_SECRET`   | 32+ byte random secret for JWE session cookies; local in `.dev.vars`, production via Cloudflare Secrets Store |
 
 Parqet Connect runs as a public client with PKCE — no client secret required.
 
-In production, secrets are set via the Cloudflare dashboard, not through
-`wrangler.jsonc`.
+`PARQET_CLIENT_ID` is a public PKCE client ID, not a secret. It is committed
+as a variable in `wrangler.jsonc` for preview and production. In production,
+`SESSION_SECRET` is provided through the Cloudflare Secrets Store binding in
+`wrangler.jsonc`; local development reads it from `.dev.vars`.
 
 ## Scripts
 
@@ -119,8 +121,10 @@ pnpm generate:assets  # SVG → PNG (favicon, OG image) re-render
 ## Deployment (Cloudflare Workers)
 
 > **Fork note**: `wrangler.jsonc` contains only placeholder IDs. Before you can
-> deploy, you need to create your own Cloudflare resources (KV namespace,
-> Secrets Store) and fill in the IDs. The setup script automates this flow.
+> deploy, you need to create your own Cloudflare resources (KV namespaces and a
+> Secrets Store) and fill in the IDs. The setup script creates the KV
+> namespaces and prepares local development variables; it prints the remaining
+> manual steps but does not patch `wrangler.jsonc` or create the Secrets Store.
 
 ### Automated setup (recommended)
 
@@ -128,8 +132,10 @@ pnpm generate:assets  # SVG → PNG (favicon, OG image) re-render
 ./scripts/setup-fork.sh
 ```
 
-The script creates KV namespaces (preview + production), a Secrets Store, and
-a session secret, then patches `wrangler.jsonc` with the generated IDs.
+The script creates KV namespaces (preview + production) and, if `.dev.vars`
+does not already exist, generates a local `SESSION_SECRET` there. It prints
+the remaining steps for your OAuth app, `wrangler.jsonc`, Secrets Store, and
+custom domain; it does not patch `wrangler.jsonc` or create the Secrets Store.
 
 ### Manual flow
 
@@ -142,8 +148,8 @@ Then replace the **Parqet Client ID** in `wrangler.jsonc` under
 with your own OAuth app ID from the Parqet Developer Portal. The redirect URI
 configured in your Parqet app must match your deploy domain.
 
-Deploy via Git integration (push to `main`) or manually (Wrangler runs
-`pnpm build` first):
+Configure the Cloudflare Workers Git integration to deploy this fork when you
+push to `main`, or deploy manually (Wrangler runs `pnpm build` first):
 
 ```bash
 pnpm exec wrangler deploy --env production

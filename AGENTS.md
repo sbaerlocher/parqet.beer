@@ -140,7 +140,11 @@ https` on port 4173. Both parts are load-bearing — `hooks.server.ts` only
 
 ## Environment Variables
 
-See `.dev.vars.example` for local development. Secrets are set in Cloudflare:
+See `.dev.vars.example` for local development. `PARQET_CLIENT_ID` is a public
+PKCE client ID, not a secret; it is set as a variable in `wrangler.jsonc` and
+in `.dev.vars` locally. `SESSION_SECRET` is a secret, read from `.dev.vars`
+locally and provided through the Cloudflare Secrets Store binding in
+`wrangler.jsonc` in production.
 
-- `PARQET_CLIENT_ID` — OAuth App Client ID
+- `PARQET_CLIENT_ID` — public OAuth App Client ID
 - `SESSION_SECRET` — 32+ byte secret for JWE session cookies

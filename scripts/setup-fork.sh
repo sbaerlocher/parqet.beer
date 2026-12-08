@@ -141,8 +141,9 @@ cat <<'NEXT'
 
 4. Set your custom domain in env.production.routes[0].pattern.
 
-5. Add CF_API_TOKEN and CF_ACCOUNT_ID to your GitHub repo secrets so
-   .github/workflows/deploy.yml can ship preview + production builds.
+5. Configure the Cloudflare Workers Git integration in your Cloudflare
+   dashboard to deploy this fork when you push to `main`. No GitHub Actions
+   deploy workflow is needed.
 
 6. pnpm install && pnpm dev
 ============================================
