@@ -116,7 +116,9 @@ cat <<'NEXT'
    wrangler.jsonc under env.preview.vars.PARQET_CLIENT_ID and
    env.production.vars.PARQET_CLIENT_ID.
 
-2. Edit wrangler.jsonc and replace these placeholders:
+2. Replace the KV namespace IDs in wrangler.jsonc with the values below. The
+   checked-in production config also contains this repo's Secrets Store ID,
+   OAuth client ID, and domain; replace those for your fork too (steps 1, 3, 4).
 NEXT
 
 if [ -n "${PREVIEW_ID:-}" ]; then
@@ -142,8 +144,10 @@ cat <<'NEXT'
 4. Set your custom domain in env.production.routes[0].pattern.
 
 5. Configure the Cloudflare Workers Git integration in your Cloudflare
-   dashboard to deploy this fork when you push to `main`. No GitHub Actions
-   deploy workflow is needed.
+   dashboard to deploy this fork when you push to `main`. Set the production
+   deploy command to `pnpm exec wrangler deploy --env production`; use
+   `pnpm exec wrangler deploy --env preview` for preview branches. No GitHub
+   Actions deploy workflow is needed.
 
 6. pnpm install && pnpm dev
 ============================================

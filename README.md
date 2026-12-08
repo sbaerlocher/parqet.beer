@@ -1,6 +1,6 @@
 # parqet.beer
 
-![CI](https://github.com/sbaerlocher/parqet.beer/actions/workflows/pull-request.yml/badge.svg)
+![CI](https://github.com/sbaerlocher/parqet.beer/actions/workflows/pull-request.yml/badge.svg?event=pull_request)
 ![License](https://img.shields.io/badge/license-MIT-blue)
 ![Renovate](https://img.shields.io/badge/renovate-enabled-brightgreen)
 
@@ -83,10 +83,12 @@ Then open `http://localhost:5173` in your browser.
 
 Parqet Connect runs as a public client with PKCE — no client secret required.
 
-`PARQET_CLIENT_ID` is a public PKCE client ID, not a secret. It is committed
-as a variable in `wrangler.jsonc` for preview and production. In production,
+`PARQET_CLIENT_ID` is a public PKCE client ID, not a secret. It is configured
+as a variable in `wrangler.jsonc`; replace the checked-in production value and
+preview placeholder with your own OAuth app ID when forking. In production,
 `SESSION_SECRET` is provided through the Cloudflare Secrets Store binding in
-`wrangler.jsonc`; local development reads it from `.dev.vars`.
+`wrangler.jsonc`; local development reads it from `.dev.vars`. Preview has no
+`SESSION_SECRET` binding, so authentication is disabled there.
 
 ## Scripts
 
@@ -120,11 +122,13 @@ pnpm generate:assets  # SVG → PNG (favicon, OG image) re-render
 
 ## Deployment (Cloudflare Workers)
 
-> **Fork note**: `wrangler.jsonc` contains only placeholder IDs. Before you can
-> deploy, you need to create your own Cloudflare resources (KV namespaces and a
-> Secrets Store) and fill in the IDs. The setup script creates the KV
-> namespaces and prepares local development variables; it prints the remaining
-> manual steps but does not patch `wrangler.jsonc` or create the Secrets Store.
+> **Fork note**: `wrangler.jsonc` contains this repo's production KV ID,
+> Secrets Store ID, OAuth client ID, and `parqet.beer` domain, along with
+> placeholder preview values. Replace the KV IDs, production Secrets Store ID,
+> both OAuth client IDs, and production domain with your own values. The setup
+> script creates the KV namespaces and prepares local development variables;
+> it prints the remaining manual steps but does not patch `wrangler.jsonc` or
+> create the Secrets Store.
 
 ### Automated setup (recommended)
 
@@ -149,7 +153,10 @@ with your own OAuth app ID from the Parqet Developer Portal. The redirect URI
 configured in your Parqet app must match your deploy domain.
 
 Configure the Cloudflare Workers Git integration to deploy this fork when you
-push to `main`, or deploy manually (Wrangler runs `pnpm build` first):
+push to `main`, with `pnpm exec wrangler deploy --env production` as the
+production deploy command. For preview branches, use
+`pnpm exec wrangler deploy --env preview`. Wrangler runs `pnpm build` first.
+You can also deploy manually:
 
 ```bash
 pnpm exec wrangler deploy --env production
