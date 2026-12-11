@@ -162,7 +162,7 @@ export const handle: Handle = async ({ event, resolve }) => {
   // `pnpm dev` boots against a fresh clone with no Cloudflare account.
   //
   // The e2e suite deliberately runs on the other side of this branch: it boots
-  // `wrangler dev --env e2e`, which binds both, because the OAuth success path
+  // `wrangler dev` on a `CLOUDFLARE_ENV=e2e` build, which binds both, because the OAuth success path
   // is unreachable without them.
   const env = bindings.PARQET_KV && bindings.SESSION_SECRET ? bindings : undefined;
 

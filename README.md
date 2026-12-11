@@ -153,13 +153,14 @@ with your own OAuth app ID from the Parqet Developer Portal. The redirect URI
 configured in your Parqet app must match your deploy domain.
 
 Configure the Cloudflare Workers Git integration to deploy this fork when you
-push to `main`, with `pnpm exec wrangler deploy --env production` as the
+push to `main`, with `CLOUDFLARE_ENV=production pnpm build && pnpm exec wrangler deploy` as the
 production deploy command. For preview branches, use
-`pnpm exec wrangler deploy --env preview`. Wrangler runs `pnpm build` first.
+`CLOUDFLARE_ENV=preview pnpm build && pnpm exec wrangler deploy`. The build
+selects the environment; `wrangler deploy --env` does not.
 You can also deploy manually:
 
 ```bash
-pnpm exec wrangler deploy --env production
+CLOUDFLARE_ENV=production pnpm build && pnpm exec wrangler deploy
 ```
 
 ## Project Structure

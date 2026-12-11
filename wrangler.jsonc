@@ -5,9 +5,12 @@
   // settings that are shared between all environments; resource bindings
   // (KV, Secrets Store, vars) live under `env.preview` and `env.production`.
   //
+  // The environment is chosen at build time (adapter-cloudflare v9 builds
+  // through the Cloudflare Vite plugin, which bakes the selected `env.*` into
+  // the generated config). `wrangler dev`/`deploy --env` no longer switch it.
   // Deploy explicitly:
-  //   pnpm exec wrangler deploy --env preview
-  //   pnpm exec wrangler deploy --env production
+  //   CLOUDFLARE_ENV=preview pnpm build && pnpm exec wrangler deploy
+  //   CLOUDFLARE_ENV=production pnpm build && pnpm exec wrangler deploy
   //
   // For local dev (`pnpm dev`), the Wrangler emulator reads the top-level
   // `kv_namespaces` and `vars` below — these use safe dummy defaults and
@@ -17,17 +20,9 @@
   "compatibility_date": "2026-04-07",
   "compatibility_flags": ["nodejs_compat"],
 
-  "main": ".svelte-kit/cloudflare/_worker.js",
   "assets": {
     "directory": ".svelte-kit/cloudflare",
     "binding": "ASSETS",
-  },
-
-  // Wrangler runs this before `deploy`/`versions upload` so the SvelteKit
-  // bundle under `.svelte-kit/cloudflare` is always fresh — no risk of
-  // deploying a stale worker because someone forgot `pnpm build`.
-  "build": {
-    "command": "pnpm build",
   },
 
   // Workers Logs — captures console.* + request metadata in the Cloudflare
@@ -62,7 +57,7 @@
   "env": {
     // ---------- E2E (Playwright, local + CI) ----------
     // Never deployed. `pnpm test:e2e` boots
-    // `wrangler dev --local-protocol https --env e2e`, which is the only way
+    // `wrangler dev --local-protocol https` on a `CLOUDFLARE_ENV=e2e` build, which is the only way
     // the OAuth success path is testable at all: `hooks.server.ts` needs both
     // `PARQET_KV` and `SESSION_SECRET` present before it runs any auth logic,
     // and the `__Host-` cookie prefix forces `Secure`, which browsers refuse
@@ -86,7 +81,7 @@
         // takes the string branch. Deliberately committed — it only ever
         // encrypts throwaway sessions on localhost. Must stay >= 32 bytes,
         // else `deriveKey` throws (auth.ts). Without a `.dev.vars.e2e`,
-        // `wrangler dev --env e2e` also loads `.dev.vars`, whose
+        // `wrangler dev` on the e2e build also loads `.dev.vars`, whose
         // SESSION_SECRET and PARQET_CLIENT_ID override these values locally.
         "SESSION_SECRET": "e2e-only-session-secret-not-a-real-credential",
         "PARQET_AUTHORIZE_URL": "https://localhost:4173/__e2e__/authorize",
@@ -122,7 +117,7 @@
 
     // ---------- PRODUCTION ----------
     // Custom domain, dedicated KV, and the Secrets Store binding that
-    // holds SESSION_SECRET. Local runs without `--env` read SESSION_SECRET
+    // holds SESSION_SECRET. Local runs without `CLOUDFLARE_ENV` read SESSION_SECRET
     // as a plain string from `.dev.vars`.
     //
     // Create the store + secret once per account via:

@@ -52,7 +52,7 @@ jobs:
               - 'src/**'
               - 'tests/e2e/**'
               - 'playwright.config.ts'
-              # The suite runs against `wrangler dev --env e2e`, so the
+              # The suite runs against the `CLOUDFLARE_ENV=e2e` build, so the
               # bindings and mock URLs in `env.e2e` are part of its contract.
               - 'wrangler.jsonc'
               # `pretest:e2e` runs this to mint the TLS certificate the suite
