@@ -17,7 +17,6 @@
   "compatibility_date": "2026-04-07",
   "compatibility_flags": ["nodejs_compat"],
 
-  "main": ".svelte-kit/cloudflare/_worker.js",
   "assets": {
     "directory": ".svelte-kit/cloudflare",
     "binding": "ASSETS",
