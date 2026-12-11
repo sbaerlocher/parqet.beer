@@ -89,7 +89,7 @@ pnpm preview      # Wrangler preview against .svelte-kit/cloudflare
 reads from `.svelte-kit/cloudflare`.
 
 `pnpm test:e2e` builds the app and serves it via
-`wrangler dev --env e2e --local-protocol https`, so the suite exercises real
+`wrangler dev --local-protocol https` on a `CLOUDFLARE_ENV=e2e` build, so the suite exercises real
 Cloudflare bindings over HTTPS — both are required for the OAuth flow to work
 at all. Expect the build to run on every invocation.
 

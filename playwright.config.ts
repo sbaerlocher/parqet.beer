@@ -24,13 +24,17 @@ export default defineConfig({
     // Run the built worker, not `vite dev`, so the suite gets real Cloudflare
     // bindings: `hooks.server.ts` only runs auth logic when both `PARQET_KV`
     // and `SESSION_SECRET` are present, and those come from `env.e2e` in
-    // `wrangler.jsonc`. HTTPS is equally load-bearing — every OAuth cookie
+    // `wrangler.jsonc`, selected at build time via `CLOUDFLARE_ENV=e2e`. HTTPS is equally load-bearing — every OAuth cookie
     // carries the `__Host-` prefix, which implies `Secure`, and browsers drop
     // `Secure` cookies served over plain HTTP.
     //
-    // `pnpm build` runs first because `wrangler dev` reads the bundle from
-    // `.svelte-kit/cloudflare`. That makes each e2e run slower than the old
-    // `vite dev` boot; it is the price of testing the artifact that actually
+    // The build runs first because `wrangler dev` reads the generated config and
+    // bundle from `.svelte-kit/cloudflare`; `--env` would not switch bindings.
+    // `--upstream-protocol https` is needed because the generated config pins
+    // it to `http`; the worker would otherwise see `http://` URLs, build an
+    // `http://` OAuth redirect URI and drop `Secure` from cleared cookies.
+    //
+    // Building first makes each e2e run slower than the old `vite dev` boot; it is the price of testing the artifact that actually
     // ships. CI runs the same command, so there is no config path that only
     // ever executes on one of the two.
     //
@@ -46,7 +50,7 @@ export default defineConfig({
     // the worker calls its own token endpoint over this listener, and workerd
     // refuses a certificate it does not trust — with no per-request opt-out.
     command:
-      'pnpm build && pnpm exec wrangler dev --env e2e --local-protocol https --https-cert-path .certs/localhost.pem --https-key-path .certs/localhost-key.pem --port 4173 --ip 127.0.0.1',
+      'CLOUDFLARE_ENV=e2e pnpm build && pnpm exec wrangler dev --local-protocol https --upstream-protocol https --https-cert-path .certs/localhost.pem --https-key-path .certs/localhost-key.pem --port 4173 --ip 127.0.0.1',
     url: 'https://localhost:4173/api/health',
     ignoreHTTPSErrors: true,
     reuseExistingServer: !process.env['CI'],

@@ -107,8 +107,12 @@ Not an agent path — see `CONTRIBUTING.md` § Setup.
 - **Tailwind v4**: No `tailwind.config.js` — config via CSS (`@import "tailwindcss"` in `src/app.css`)
 - **`pnpm preview`** requires `pnpm build` first (Wrangler reads `.svelte-kit/cloudflare`)
 - **E2E runs against the built worker over HTTPS**, not `vite dev`:
-  `pnpm test:e2e` boots `pnpm build && wrangler dev --env e2e --local-protocol
-https` on port 4173. Both parts are load-bearing — `hooks.server.ts` only
+  `pnpm test:e2e` boots `CLOUDFLARE_ENV=e2e pnpm build` and then
+  `wrangler dev --local-protocol https --upstream-protocol https` on port 4173. The generated config pins the upstream to `http`, which would yield
+  `http://` OAuth redirect URIs. The Wrangler environment is fixed at build
+  time (adapter-cloudflare v9 + Cloudflare Vite plugin); `--env` on
+  `wrangler dev`/`deploy` no longer switches bindings. Both parts are
+  load-bearing — `hooks.server.ts` only
   runs auth logic when `PARQET_KV` _and_ `SESSION_SECRET` are bound, and the
   `__Host-` cookie prefix implies `Secure`, which browsers drop over plain
   HTTP. Consequence: each e2e run pays for a build first.

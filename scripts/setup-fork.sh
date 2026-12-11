@@ -145,8 +145,10 @@ cat <<'NEXT'
 
 5. Configure the Cloudflare Workers Git integration in your Cloudflare
    dashboard to deploy this fork when you push to `main`. Set the production
-   deploy command to `pnpm exec wrangler deploy --env production`; use
-   `pnpm exec wrangler deploy --env preview` for preview branches. No GitHub
+   deploy command to
+   `CLOUDFLARE_ENV=production pnpm build && pnpm exec wrangler deploy`; use
+   `CLOUDFLARE_ENV=preview pnpm build && pnpm exec wrangler deploy` for
+   preview branches. No GitHub
    Actions deploy workflow is needed.
 
 6. pnpm install && pnpm dev
