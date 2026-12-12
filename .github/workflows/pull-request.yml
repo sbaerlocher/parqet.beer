@@ -32,7 +32,7 @@ jobs:
       actions: read
       contents: read
       security-events: write
-    uses: sbaerlocher/.github/.github/workflows/ci-js.yml@2026-12-07
+    uses: sbaerlocher/.github/.github/workflows/ci-js.yml@2026-12-11
     secrets: inherit
 
   changes:
@@ -65,7 +65,7 @@ jobs:
 
   code-analysis:
     name: SAST (CodeQL)
-    uses: sbaerlocher/.github/.github/workflows/security-code.yml@2026-12-07
+    uses: sbaerlocher/.github/.github/workflows/security-code.yml@2026-12-11
     permissions:
       contents: read
       security-events: write
