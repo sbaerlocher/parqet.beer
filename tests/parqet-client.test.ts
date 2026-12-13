@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, assert, beforeEach, describe, expect, it, vi } from 'vitest';
 import { FX_FALLBACK, type FxRates } from '../src/lib/fx';
 import {
   computeValuation,
@@ -53,7 +53,8 @@ describe('refreshAccessToken', () => {
       },
     });
 
-    const call = (globalThis.fetch as ReturnType<typeof vi.fn>).mock.calls[0]!;
+    const call = (globalThis.fetch as ReturnType<typeof vi.fn>).mock.calls[0];
+    assert(call);
     expect(call[0]).toBe('https://oauth.example.com/token');
     expect(call[1].method).toBe('POST');
     expect(call[1].headers.Origin).toBe('https://app.example.com');
@@ -142,7 +143,8 @@ describe('exchangeCodeForTokens', () => {
       token_type: 'Bearer',
     });
 
-    const call = (globalThis.fetch as ReturnType<typeof vi.fn>).mock.calls[0]!;
+    const call = (globalThis.fetch as ReturnType<typeof vi.fn>).mock.calls[0];
+    assert(call);
     expect(call[0]).toBe('https://oauth.example.com/token');
     expect(call[1].method).toBe('POST');
     expect(call[1].headers['Content-Type']).toBe('application/x-www-form-urlencoded');
@@ -178,7 +180,8 @@ describe('exchangeCodeForTokens', () => {
     // An urlencoded POST without `Origin` is what SvelteKit's CSRF guard
     // rejects outright (`respond.js`: no origin → forbidden), which is how the
     // e2e token mock came to 403 on a request the worker itself sent.
-    const call = (globalThis.fetch as ReturnType<typeof vi.fn>).mock.calls[0]!;
+    const call = (globalThis.fetch as ReturnType<typeof vi.fn>).mock.calls[0];
+    assert(call);
     expect(call[1].headers['Origin']).toBe('https://app.example.com');
   });
 
@@ -201,7 +204,8 @@ describe('exchangeCodeForTokens', () => {
     // provider on a different host it would also be a false claim.
     await exchangeCodeForTokens('auth-code', 'https://app.example.com/api/auth/callback', env, 'v');
 
-    const call = (globalThis.fetch as ReturnType<typeof vi.fn>).mock.calls[0]!;
+    const call = (globalThis.fetch as ReturnType<typeof vi.fn>).mock.calls[0];
+    assert(call);
     expect(call[0]).toBe('https://oauth.example.com/token');
     expect(call[1].headers['Origin']).toBe('https://app.example.com');
     expect(call[1].headers['Origin']).not.toBe('https://oauth.example.com');

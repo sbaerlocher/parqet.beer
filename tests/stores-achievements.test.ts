@@ -27,7 +27,12 @@ async function loadStore(streakDays = 0) {
   // A deterministic streak store instead of the localStorage-backed one, so
   // the combining logic is tested in isolation from the streak persistence.
   vi.doMock('#lib/stores/streak', () => ({
-    streak: { subscribe: (run: (v: number) => void) => (run(streakDays), () => {}) },
+    streak: {
+      subscribe: (run: (v: number) => void) => {
+        run(streakDays);
+        return () => {};
+      },
+    },
   }));
   return await import('../src/lib/stores/achievements');
 }
@@ -97,7 +102,12 @@ describe('achievements store', () => {
     vi.doUnmock('$app/env');
     vi.doMock('$app/env', () => ({ browser: false }));
     vi.doMock('#lib/stores/streak', () => ({
-      streak: { subscribe: (run: (v: number) => void) => (run(0), () => {}) },
+      streak: {
+        subscribe: (run: (v: number) => void) => {
+          run(0);
+          return () => {};
+        },
+      },
     }));
     vi.unstubAllGlobals(); // no localStorage on the server
     const { unlocked, newlyUnlocked, setPortfolioStats } = await import(

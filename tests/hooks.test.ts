@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, assert, beforeEach, describe, expect, it, vi } from 'vitest';
 import { handle } from '../src/hooks.server';
 import { createSessionCookie, SESSION_COOKIE } from '../src/lib/server/auth';
 import { setEnv } from './stubs/cloudflare-workers';
@@ -119,8 +119,10 @@ const fakeResolve = vi.fn(async () => new Response('ok', { status: 200 }));
 
 async function runHandle(event: ReturnType<typeof buildEvent>['event']) {
   // Cast loosely — handle only touches the subset we provide.
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  return handle({ event: event as any, resolve: fakeResolve });
+  return handle({
+    event: event as unknown as Parameters<typeof handle>[0]['event'],
+    resolve: fakeResolve,
+  });
 }
 
 beforeEach(() => {
@@ -292,14 +294,15 @@ describe('hooks.server handle()', () => {
 
       // Tokens were written to KV.
       const storedRaw = ctx.kv.store.get('token:user-2');
-      expect(storedRaw).toBeDefined();
-      const stored = JSON.parse(storedRaw!);
+      assert(storedRaw);
+      const stored = JSON.parse(storedRaw);
       expect(stored.accessToken).toBe('access-new');
       expect(stored.refreshToken).toBe('refresh-new');
 
       // The Origin header comes from the request — host from the URL, scheme
       // from x-forwarded-proto — not from a literal or the raw url.origin.
-      const call = (globalThis.fetch as ReturnType<typeof vi.fn>).mock.calls[0]!;
+      const call = (globalThis.fetch as ReturnType<typeof vi.fn>).mock.calls[0];
+      assert(call);
       expect(call[1].headers.Origin).toBe('https://beer.example.org');
     });
 

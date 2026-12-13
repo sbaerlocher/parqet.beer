@@ -224,20 +224,22 @@
   const glassFill = $derived.by(() => {
     if (botdCount <= 0) return 0.05;
     const badges = getAllBadges(activeCategory, $locale);
-    if (badges.length === 0) return 0.5;
-    const maxThreshold = badges[badges.length - 1]!.threshold;
+    const last = badges.at(-1);
+    if (!last) return 0.5;
+    const maxThreshold = last.threshold;
     // Above max badge → full glass
     if (botdCount >= maxThreshold) return 0.95;
     // Find current tier and interpolate between thresholds
     // Each tier maps to a segment of the glass (e.g. 6 tiers → ~15% each)
     const tierSize = 0.9 / badges.length;
-    for (let i = 0; i < badges.length; i++) {
-      const upper = badges[i]!.threshold;
-      const lower = i === 0 ? 0 : badges[i - 1]!.threshold;
+    let lower = 0;
+    for (const [i, badge] of badges.entries()) {
+      const upper = badge.threshold;
       if (botdCount < upper) {
         const progress = (botdCount - lower) / (upper - lower);
         return Math.max(0.05, 0.05 + i * tierSize + progress * tierSize);
       }
+      lower = upper;
     }
     return 0.95;
   });

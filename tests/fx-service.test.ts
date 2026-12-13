@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, assert, beforeEach, describe, expect, it, vi } from 'vitest';
 import { FX_FALLBACK, isUsableRates, SUPPORTED_CURRENCIES } from '../src/lib/fx';
 import {
   FX_CACHE_KEY,
@@ -104,7 +104,7 @@ describe('fetchRates', () => {
 
     await fetchRates();
 
-    const url = String(fetchMock.mock.calls[0]![0]);
+    const url = String(fetchMock.mock.calls[0]?.[0]);
     expect(url).toContain('frankfurter');
     expect(url).toContain('CHF');
     expect(url).toContain('USD');
@@ -191,7 +191,9 @@ describe('getRates', () => {
     );
 
     await expect(getRates({ PARQET_KV: kv } as unknown as Cloudflare.Env)).resolves.toEqual(LIVE);
-    expect(JSON.parse(kv._store.get(FX_CACHE_KEY)!).rates).toEqual(LIVE);
+    const cached = kv._store.get(FX_CACHE_KEY);
+    assert(cached);
+    expect(JSON.parse(cached).rates).toEqual(LIVE);
   });
 
   it('refetches when the cache entry is older than the freshness window', async () => {
@@ -240,7 +242,9 @@ describe('getRates', () => {
     );
 
     await expect(getRates({ PARQET_KV: kv } as unknown as Cloudflare.Env)).resolves.toEqual(stale);
-    const written = JSON.parse(kv._store.get(FX_CACHE_KEY)!);
+    const cached = kv._store.get(FX_CACHE_KEY);
+    assert(cached);
+    const written = JSON.parse(cached);
     expect(written.rates).toEqual(stale);
     expect(typeof written.failedAt).toBe('number');
   });
@@ -296,7 +300,7 @@ describe('getRates', () => {
       PARQET_KV: kv,
       FX_API_URL: 'https://mock.test/fx',
     } as unknown as Cloudflare.Env);
-    expect(String(fetchMock.mock.calls[0]![0])).toMatch(/^https:\/\/mock\.test\/fx\/latest\?/);
+    expect(String(fetchMock.mock.calls[0]?.[0])).toMatch(/^https:\/\/mock\.test\/fx\/latest\?/);
   });
 
   it('falls back to FX_FALLBACK when there is neither cache nor upstream', async () => {

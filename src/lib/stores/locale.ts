@@ -25,6 +25,7 @@ function writeCookie(value: Locale) {
   if (!browser) return;
   // Plain (non-httpOnly) cookie so the client can rotate it. `hooks.server.ts`
   // reads this on the next request to keep SSR HTML in sync.
+  // biome-ignore lint/suspicious/noDocumentCookie: must be written synchronously before the next request; the async Cookie Store API cannot guarantee that
   document.cookie = `${STORAGE_KEY}=${value}; path=/; max-age=${COOKIE_MAX_AGE}; SameSite=Lax`;
 }
 
