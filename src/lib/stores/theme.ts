@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-import { writable, get } from 'svelte/store';
+import { get, writable } from 'svelte/store';
 import { browser } from '$app/env';
 
 export type Theme = 'light' | 'dark';

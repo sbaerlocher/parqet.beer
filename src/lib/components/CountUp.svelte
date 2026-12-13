@@ -1,8 +1,8 @@
 <!-- SPDX-License-Identifier: MIT -->
 <script lang="ts">
+  import { untrack } from 'svelte';
   import { formatNumber } from '#lib/calculator';
   import { locale } from '#lib/stores/locale';
-  import { untrack } from 'svelte';
 
   let { value, duration = 1200 }: { value: number; duration?: number } = $props();
 
@@ -22,7 +22,7 @@
     function tick(now: number) {
       const elapsed = now - startTime;
       const progress = Math.min(elapsed / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 3);
+      const eased = 1 - (1 - progress) ** 3;
       displayed = Math.round(start + diff * eased);
       if (progress < 1) frameId = requestAnimationFrame(tick);
     }

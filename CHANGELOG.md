@@ -19,6 +19,9 @@ All notable changes documented here. Format: [Keep a Changelog](https://keepacha
 
 ### Changed
 
+- Lint and format run on Biome alone; ESLint, Prettier and their plugins are
+  gone. `pnpm lint` also checks import order, and the Biome a11y rules now
+  cover the Svelte markup.
 - Claude settings: shared permissions now live in `.claude/settings.json`,
   while `.claude/settings.local.json` is ignored. Back up local edits before
   pulling this change and restore them afterwards.

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
-import { writable, derived, get } from 'svelte/store';
+import { derived, get, writable } from 'svelte/store';
+import { type Locale, translations } from '#lib/i18n';
 import { browser } from '$app/env';
-import { translations, type Locale } from '#lib/i18n';
 
 const STORAGE_KEY = 'locale';
 const COOKIE_MAX_AGE = 60 * 60 * 24 * 365; // 1 year
@@ -25,6 +25,7 @@ function writeCookie(value: Locale) {
   if (!browser) return;
   // Plain (non-httpOnly) cookie so the client can rotate it. `hooks.server.ts`
   // reads this on the next request to keep SSR HTML in sync.
+  // biome-ignore lint/suspicious/noDocumentCookie: must be written synchronously before the next request; the async Cookie Store API cannot guarantee that
   document.cookie = `${STORAGE_KEY}=${value}; path=/; max-age=${COOKIE_MAX_AGE}; SameSite=Lax`;
 }
 

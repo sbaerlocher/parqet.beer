@@ -20,7 +20,7 @@
   width={size}
   height={size * 1.15}
   viewBox="0 0 160 185"
-  style="display: block"
+  style="display: block;"
   aria-hidden="true"
 >
   <defs>

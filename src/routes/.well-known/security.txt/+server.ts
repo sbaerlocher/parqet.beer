@@ -17,14 +17,13 @@ export const GET: RequestHandler = () => {
   const expires = new Date();
   expires.setUTCMonth(expires.getUTCMonth() + EXPIRES_MONTHS);
 
-  const body =
-    [
-      `Contact: mailto:${CONTACT}`,
-      `Expires: ${expires.toISOString()}`,
-      `Policy: ${POLICY}`,
-      `Canonical: ${CANONICAL}`,
-      `Preferred-Languages: ${PREFERRED_LANGUAGES.join(', ')}`,
-    ].join('\n') + '\n';
+  const body = `${[
+    `Contact: mailto:${CONTACT}`,
+    `Expires: ${expires.toISOString()}`,
+    `Policy: ${POLICY}`,
+    `Canonical: ${CANONICAL}`,
+    `Preferred-Languages: ${PREFERRED_LANGUAGES.join(', ')}`,
+  ].join('\n')}\n`;
 
   return new Response(body, {
     status: 200,

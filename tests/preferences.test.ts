@@ -1,5 +1,5 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { PUT, GET } from '../src/routes/api/preferences/+server';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { GET, PUT } from '../src/routes/api/preferences/+server';
 import { setEnv } from './stubs/cloudflare-workers';
 
 /**

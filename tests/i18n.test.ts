@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { translations } from '../src/lib/i18n';
 
 describe('i18n translations', () => {

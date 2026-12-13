@@ -1,12 +1,12 @@
-import { describe, it, expect, vi, afterEach, beforeEach } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import type { Beverage } from '../src/lib/data/beverages';
 import {
+  getAllBadges,
   getBeverageOfTheDay,
   getFunComparisons,
   getMilestoneBadge,
-  getAllBadges,
   getNextMilestone,
 } from '../src/lib/fun';
-import type { Beverage } from '../src/lib/data/beverages';
 
 const testBeverages: Beverage[] = [
   { name: 'Augustiner Helles', size: '500ml', price: 1.29, currency: 'EUR', country: 'DE' },
@@ -31,9 +31,9 @@ describe('getBeverageOfTheDay', () => {
     vi.setSystemTime(new Date('2026-04-17T12:00:00Z'));
     const result = getBeverageOfTheDay(testBeverages, 'de');
     expect(result).not.toBeNull();
-    expect(result!.beverage).toBeDefined();
-    expect(result!.quote).toBeDefined();
-    expect(testBeverages).toContain(result!.beverage);
+    expect(result?.beverage).toBeDefined();
+    expect(result?.quote).toBeDefined();
+    expect(testBeverages).toContain(result?.beverage);
   });
 
   it('uses the category parameter to select quotes', () => {
@@ -43,7 +43,7 @@ describe('getBeverageOfTheDay', () => {
     expect(beerResult).not.toBeNull();
     expect(coffeeResult).not.toBeNull();
     // Same beverage (based on dayIndex % length), but quotes differ by category.
-    expect(beerResult!.beverage).toBe(coffeeResult!.beverage);
+    expect(beerResult?.beverage).toBe(coffeeResult?.beverage);
   });
 
   it('returns different beverages on different days', () => {
@@ -62,7 +62,7 @@ describe('getBeverageOfTheDay', () => {
     expect(result).not.toBeNull();
     // The quote should be from the beer category (German).
     // We can't assert exact text without coupling to data, so just check it exists.
-    expect(result!.quote.length).toBeGreaterThan(0);
+    expect(result?.quote.length).toBeGreaterThan(0);
   });
 
   it('returns English quotes when locale is en', () => {
@@ -72,7 +72,7 @@ describe('getBeverageOfTheDay', () => {
     expect(de).not.toBeNull();
     expect(en).not.toBeNull();
     // German and English smoothie quotes should not be the same strings.
-    expect(de!.quote).not.toBe(en!.quote);
+    expect(de?.quote).not.toBe(en?.quote);
   });
 });
 
@@ -124,7 +124,7 @@ describe('getFunComparisons', () => {
     const drams = result.find((c) => c.label.startsWith('drams'));
     expect(drams).toBeDefined();
     // 100 bottles × 17 drams/bottle = 1,700 drams, formatted with EN grouping.
-    expect(drams!.number.replace(/,/g, '')).toBe('1700');
+    expect(drams?.number.replace(/,/g, '')).toBe('1700');
   });
 
   it('whisky cask comparison only matches at 250 bottles', () => {
@@ -184,36 +184,36 @@ describe('getMilestoneBadge', () => {
   it('returns the first badge at the threshold', () => {
     const badge = getMilestoneBadge(100, 'beer', 'de');
     expect(badge).not.toBeNull();
-    expect(badge!.title).toBe('Feierabend-Trinker');
-    expect(badge!.threshold).toBe(100);
+    expect(badge?.title).toBe('Feierabend-Trinker');
+    expect(badge?.threshold).toBe(100);
   });
 
   it('returns the highest matching badge', () => {
     const badge = getMilestoneBadge(5500, 'beer', 'en');
     expect(badge).not.toBeNull();
-    expect(badge!.title).toBe('Hops Hero');
-    expect(badge!.threshold).toBe(5000);
+    expect(badge?.title).toBe('Hops Hero');
+    expect(badge?.threshold).toBe(5000);
   });
 
   it('returns the top badge for very high counts', () => {
     const badge = getMilestoneBadge(2000000, 'beer', 'de');
     expect(badge).not.toBeNull();
-    expect(badge!.title).toBe('Bier-Gottheit');
+    expect(badge?.title).toBe('Bier-Gottheit');
   });
 
   it('resolves localized title and description', () => {
     const de = getMilestoneBadge(1000, 'coffee', 'de');
     const en = getMilestoneBadge(1000, 'coffee', 'en');
-    expect(de!.title).toBe('Barista');
-    expect(en!.title).toBe('Barista'); // same in both locales
-    expect(de!.description).toContain('Espresso');
-    expect(en!.description).toContain('espresso');
+    expect(de?.title).toBe('Barista');
+    expect(en?.title).toBe('Barista'); // same in both locales
+    expect(de?.description).toContain('Espresso');
+    expect(en?.description).toContain('espresso');
   });
 
   it('includes icon field', () => {
     const badge = getMilestoneBadge(100, 'smoothie', 'en');
-    expect(badge!.icon).toBeDefined();
-    expect(badge!.icon.length).toBeGreaterThan(0);
+    expect(badge?.icon).toBeDefined();
+    expect(badge?.icon.length).toBeGreaterThan(0);
   });
 });
 
@@ -221,8 +221,8 @@ describe('getAllBadges', () => {
   it('returns all beer badges', () => {
     const badges = getAllBadges('beer', 'de');
     expect(badges.length).toBe(12);
-    expect(badges[0]!.threshold).toBe(100);
-    expect(badges[badges.length - 1]!.threshold).toBe(1000000);
+    expect(badges[0]?.threshold).toBe(100);
+    expect(badges[badges.length - 1]?.threshold).toBe(1000000);
   });
 
   it('returns all coffee badges', () => {
@@ -237,8 +237,10 @@ describe('getAllBadges', () => {
 
   it('badges are sorted by ascending threshold', () => {
     const badges = getAllBadges('beer', 'en');
-    for (let i = 1; i < badges.length; i++) {
-      expect(badges[i]!.threshold).toBeGreaterThan(badges[i - 1]!.threshold);
+    let previous = Number.NEGATIVE_INFINITY;
+    for (const badge of badges) {
+      expect(badge.threshold).toBeGreaterThan(previous);
+      previous = badge.threshold;
     }
   });
 });
@@ -247,13 +249,13 @@ describe('getNextMilestone', () => {
   it('returns the first badge when count is 0', () => {
     const next = getNextMilestone(0, 'beer', 'de');
     expect(next).not.toBeNull();
-    expect(next!.threshold).toBe(100);
+    expect(next?.threshold).toBe(100);
   });
 
   it('returns the next unachieved badge', () => {
     const next = getNextMilestone(150, 'beer', 'en');
     expect(next).not.toBeNull();
-    expect(next!.threshold).toBe(500);
+    expect(next?.threshold).toBe(500);
   });
 
   it('returns null when all badges are achieved', () => {
@@ -264,14 +266,14 @@ describe('getNextMilestone', () => {
   it('returns the next smoothie milestone', () => {
     const next = getNextMilestone(1500, 'smoothie', 'en');
     expect(next).not.toBeNull();
-    expect(next!.threshold).toBe(2500);
-    expect(next!.title).toBe('Superfood Junkie');
+    expect(next?.threshold).toBe(2500);
+    expect(next?.title).toBe('Superfood Junkie');
   });
 
   it('works at exact threshold boundary', () => {
     // At exactly 1000, the badge is earned — next is the one after.
     const next = getNextMilestone(1000, 'coffee', 'de');
     expect(next).not.toBeNull();
-    expect(next!.threshold).toBe(2500);
+    expect(next?.threshold).toBe(2500);
   });
 });

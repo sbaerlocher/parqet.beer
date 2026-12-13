@@ -1,9 +1,9 @@
-import { describe, it, expect } from 'vitest';
-import { DEMO_DATA, demoTotals } from '../src/lib/demo';
+import { assert, describe, expect, it } from 'vitest';
 import { calculateEquivalents } from '../src/lib/calculator';
-import { convert } from '../src/lib/fx';
-import { BEVERAGES, BEVERAGE_CATEGORIES } from '../src/lib/data/beverages';
 import type { Currency } from '../src/lib/data/beverages';
+import { BEVERAGE_CATEGORIES, BEVERAGES } from '../src/lib/data/beverages';
+import { DEMO_DATA, demoTotals } from '../src/lib/demo';
+import { convert } from '../src/lib/fx';
 
 // Every currency the dashboard can display. Keyed off the `Currency` union via
 // `satisfies`, so adding a member there is a compile error here until the
@@ -63,10 +63,10 @@ describe('demo fixtures', () => {
 describe('demoTotals', () => {
   it('sums only the selected portfolios', () => {
     const [first] = DEMO_DATA.portfolios;
-    expect(first).toBeDefined();
-    const subset = demoTotals(DEMO_DATA, new Set([first!.id]));
-    expect(subset.totalValue).toBe(first!.value);
-    expect(subset.dividends).toBe(first!.dividends);
+    assert(first);
+    const subset = demoTotals(DEMO_DATA, new Set([first.id]));
+    expect(subset.totalValue).toBe(first.value);
+    expect(subset.dividends).toBe(first.dividends);
     expect(subset.totalValue).toBeLessThan(demoTotals(DEMO_DATA, ALL_IDS).totalValue);
   });
 

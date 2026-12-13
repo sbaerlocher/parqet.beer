@@ -1,9 +1,9 @@
 <!-- SPDX-License-Identifier: MIT -->
 <script lang="ts">
   import '../app.css';
-  import { browser } from '$app/env';
-  import { untrack, type Snippet } from 'svelte';
+  import { type Snippet, untrack } from 'svelte';
   import { locale, t } from '#lib/stores/locale';
+  import { browser } from '$app/env';
   import type { LayoutData } from './$types';
 
   let { data, children }: { data: LayoutData; children: Snippet } = $props();
@@ -46,7 +46,7 @@
 
 <svelte:head>
   <title>parqet.beer — {$t.tagline}</title>
-  <meta name="description" content={$t.tagline} />
+  <meta name="description" content={$t.tagline}>
 </svelte:head>
 
 {@render children()}

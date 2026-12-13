@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 import { json } from '@sveltejs/kit';
-import type { RequestHandler } from './$types';
 import { assertE2e } from '../../guard';
+import type { RequestHandler } from './$types';
 
 /**
  * Stand-in for Frankfurter's `/latest`, so e2e runs never reach the real API

@@ -2,8 +2,7 @@
 <script lang="ts">
   import type { FunStats as FunStatsType } from '#lib/calculator';
   import CountUp from '#lib/components/CountUp.svelte';
-  import { t } from '#lib/stores/locale';
-  import { locale } from '#lib/stores/locale';
+  import { locale, t } from '#lib/stores/locale';
 
   let { stats, beverageName }: { stats: FunStatsType; beverageName: string } = $props();
 
@@ -29,6 +28,7 @@
   <div class="inline-flex gap-1 bg-amber-50 rounded-lg p-1 mt-3">
     {#each keys as key (key)}
       <button
+        type="button"
         class="px-3 py-1.5 rounded-md text-xs font-medium transition-all {selected === key
           ? 'bg-amber-600 text-white shadow-sm'
           : 'text-amber-600 hover:bg-amber-100'}"

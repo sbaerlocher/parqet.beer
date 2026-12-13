@@ -1,7 +1,7 @@
-import { describe, it, expect } from 'vitest';
-import { beverageListSchema } from '../src/lib/data/schema';
+import { describe, expect, it } from 'vitest';
 import beer from '../src/lib/data/beer.json';
 import coffee from '../src/lib/data/coffee.json';
+import { beverageListSchema } from '../src/lib/data/schema';
 import smoothie from '../src/lib/data/smoothie.json';
 import whisky from '../src/lib/data/whisky.json';
 

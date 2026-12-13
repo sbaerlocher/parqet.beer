@@ -1,12 +1,9 @@
 pre-commit:
   parallel: true
   commands:
-    prettier:
-      glob: '*.{js,ts,svelte,json,md,yml,yaml,css}'
-      run: pnpm prettier --check {staged_files}
-    eslint:
-      glob: '*.{js,ts,svelte}'
-      run: pnpm eslint {staged_files}
+    biome:
+      glob: '*.{js,mjs,ts,svelte,html,json,jsonc,md,yml,yaml,css}'
+      run: pnpm biome check --no-errors-on-unmatched --files-ignore-unknown=true {staged_files}
 
 # Hooks call pnpm directly, not the just recipes: lefthook is installed for
 # every contributor via the `prepare` script, including the documented

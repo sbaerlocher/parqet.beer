@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { DATA_UPDATED_AT, formatDataDate } from '../src/lib/data-freshness';
 
 // The tag is user-facing and derived from a build-time git value, so the

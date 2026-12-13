@@ -1,9 +1,9 @@
 <!-- SPDX-License-Identifier: MIT -->
 <script lang="ts">
-  import { locale } from '#lib/stores/locale';
-  import { all, unlocked, seenIds } from '#lib/stores/achievements';
   import LocaleToggle from '#lib/components/LocaleToggle.svelte';
   import ThemeToggle from '#lib/components/ThemeToggle.svelte';
+  import { all, seenIds, unlocked } from '#lib/stores/achievements';
+  import { locale } from '#lib/stores/locale';
 
   // Currently-true predicates ∪ everything ever unlocked (persisted in
   // localStorage). The union means a direct load of this page — where the
@@ -16,7 +16,7 @@
   <title>{$locale === 'de' ? 'Erfolge' : 'Achievements'} · parqet.beer</title>
 </svelte:head>
 
-<div class="min-h-screen" style="background: var(--paper); color: var(--ink)">
+<div class="min-h-screen" style="background: var(--paper); color: var(--ink);">
   <div class="max-w-3xl mx-auto px-4 sm:px-7 py-6 pb-15">
     <!-- top bar -->
     <div class="flex justify-between items-center mb-10 sm:mb-15">
@@ -40,7 +40,7 @@
     <h1 class="font-display font-bold text-2xl mb-1">
       {$locale === 'de' ? 'Erfolge & Streaks' : 'Achievements & Streaks'}
     </h1>
-    <p class="text-sm mb-8" style="color: var(--muted)">
+    <p class="text-sm mb-8" style="color: var(--muted);">
       {$locale === 'de'
         ? 'Meilensteine, die du beim Umrechnen deines Portfolios freischaltest.'
         : 'Milestones you unlock as you convert your portfolio.'}
@@ -52,16 +52,16 @@
         <div
           class="flex items-start gap-3 p-4 rounded-lg transition-opacity"
           class:opacity-40={!isUnlocked}
-          style="background: var(--card); border: 1px solid var(--border)"
+          style="background: var(--card); border: 1px solid var(--border);"
         >
           <span class="text-2xl shrink-0" aria-hidden="true">
             {isUnlocked ? achievement.icon : '🔒'}
           </span>
           <div class="min-w-0">
-            <div class="font-display font-bold text-sm" style="color: var(--highlight)">
+            <div class="font-display font-bold text-sm" style="color: var(--highlight);">
               {achievement.title[$locale]}
             </div>
-            <div class="text-xs mt-0.5" style="color: var(--muted)">
+            <div class="text-xs mt-0.5" style="color: var(--muted);">
               {achievement.description[$locale]}
             </div>
           </div>

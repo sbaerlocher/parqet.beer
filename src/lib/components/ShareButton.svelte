@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: MIT -->
 <script lang="ts">
   import { formatNumber } from '#lib/calculator';
-  import { t, locale } from '#lib/stores/locale';
+  import { locale, t } from '#lib/stores/locale';
 
   let {
     emoji,
@@ -227,6 +227,7 @@
 </script>
 
 <button
+  type="button"
   class="share-tab inline-flex items-center gap-1.5 font-mono text-[10px] font-bold tracking-widest cursor-pointer transition-transform"
   style="padding: 5px 14px 6px; background: var(--amber-900, #78350f); color: #fef3c7; border: none; border-radius: 0 0 6px 6px; box-shadow: 0 3px 0 rgba(120, 53, 15, 0.2)"
   onclick={(e) => {
@@ -244,6 +245,7 @@
   button automatically. `onclose` fires for any close (ESC, form dismiss, or
   our explicit .close()) and is where we release the object URL.
 -->
+<!-- biome-ignore lint/a11y/useKeyWithClickEvents: backdrop click only; the native <dialog> already closes on ESC and manages focus -->
 <dialog
   bind:this={dialogRef}
   onclick={handleDialogClick}
@@ -251,7 +253,7 @@
   class="bg-transparent p-0 max-w-2xl w-[calc(100%-2rem)] backdrop:bg-black/50 open:flex open:items-center open:justify-center fixed inset-0 m-auto h-fit"
   aria-label={$t.sharePreview}
 >
-  <div class="rounded-2xl shadow-2xl w-full p-4" style="background: var(--card)">
+  <div class="rounded-2xl shadow-2xl w-full p-4" style="background: var(--card);">
     <p class="text-sm text-amber-600 font-medium mb-3 text-center">
       {$t.sharePreview}
     </p>
@@ -267,7 +269,7 @@
         src={previewUrl}
         alt={$t.sharePreviewAlt(formatNumber(count, $locale), beverageName)}
         class="w-full rounded-lg border border-amber-200 mb-4"
-      />
+      >
     {/if}
     <div class="flex gap-2 justify-center">
       <button
@@ -281,7 +283,7 @@
       <button
         type="button"
         class="px-4 py-2 border text-sm font-medium rounded-lg transition-colors"
-        style="background: var(--card); border-color: var(--border); color: var(--highlight)"
+        style="background: var(--card); border-color: var(--border); color: var(--highlight);"
         onclick={closePreview}
       >
         {$t.shareCancel}

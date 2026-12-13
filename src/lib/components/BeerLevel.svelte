@@ -1,9 +1,9 @@
 <!-- SPDX-License-Identifier: MIT -->
 <script lang="ts">
-  import type { BeverageCategory } from '#lib/data/beverages';
-  import { getMilestoneBadge, getNextMilestone, getAllBadges } from '#lib/fun';
-  import { locale, t } from '#lib/stores/locale';
   import { formatNumber } from '#lib/calculator';
+  import type { BeverageCategory } from '#lib/data/beverages';
+  import { getAllBadges, getMilestoneBadge, getNextMilestone } from '#lib/fun';
+  import { locale, t } from '#lib/stores/locale';
 
   let { count, category }: { count: number; category: BeverageCategory } = $props();
 
@@ -61,16 +61,14 @@
         <span>{formatNumber(count, $locale)}</span>
         <span>{next.icon} {next.title} ({formatNumber(next.threshold, $locale)})</span>
       </div>
-      <div class="w-full rounded-full h-2" style="background: var(--accent)">
+      <div class="w-full rounded-full h-2" style="background: var(--accent);">
         <div
           class="h-2 rounded-full transition-all duration-500"
           style="width: {Math.min(progress, 100)}%; background: var(--highlight-soft)"
         ></div>
       </div>
     {:else}
-      <p class="text-xs text-amber-500 text-center mt-1">
-        {$t.maxLevelReached} 👑
-      </p>
+      <p class="text-xs text-amber-500 text-center mt-1">{$t.maxLevelReached} 👑</p>
     {/if}
   </div>
 {/if}

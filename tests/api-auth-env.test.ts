@@ -1,6 +1,6 @@
-import { describe, it, expect } from 'vitest';
-import { GET as login } from '../src/routes/api/auth/login/+server';
+import { describe, expect, it } from 'vitest';
 import { GET as callback } from '../src/routes/api/auth/callback/+server';
+import { GET as login } from '../src/routes/api/auth/login/+server';
 import { setEnv } from './stubs/cloudflare-workers';
 
 /**

@@ -1,8 +1,8 @@
 <!-- SPDX-License-Identifier: MIT -->
 <script lang="ts">
+  import { formatNumber } from '#lib/calculator';
   import type { Beverage, BeverageCategory } from '#lib/data/beverages';
   import { CATEGORY_DIVIDEND_EMOJI } from '#lib/data/beverages';
-  import { formatNumber } from '#lib/calculator';
   import { convert, FX_FALLBACK, type FxRates } from '#lib/fx';
   import { locale, t } from '#lib/stores/locale';
 
@@ -28,7 +28,7 @@
 {#if dividends > 0 && count > 0}
   <div
     class="rounded-2xl p-5 mb-6"
-    style="background: linear-gradient(to right, var(--card), var(--paper)); border: 1px solid var(--border)"
+    style="background: linear-gradient(to right, var(--card), var(--paper)); border: 1px solid var(--border);"
   >
     <div class="flex items-center gap-3 mb-3">
       <span class="text-3xl">💰</span>

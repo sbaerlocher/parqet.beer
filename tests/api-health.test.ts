@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { GET } from '../src/routes/api/health/+server';
 
 // Deterministic probe — no auth, no KV, no upstream calls. The handler takes

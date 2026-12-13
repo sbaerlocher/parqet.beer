@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { GET } from '../src/routes/.well-known/security.txt/+server';
 
 // Same shape as the health probe: the handler takes a SvelteKit `RequestEvent`

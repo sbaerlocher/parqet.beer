@@ -41,8 +41,8 @@ Other useful commands:
 just check        # TypeScript + svelte-check
 just test         # Vitest
 just e2e          # Playwright
-just lint         # Prettier --check + ESLint (CI enforced)
-just fmt          # Prettier write
+just lint         # Biome lint + import order (CI enforced)
+just fmt          # Biome format write
 just build        # Build for Cloudflare Workers
 ```
 
@@ -79,8 +79,8 @@ Other useful commands:
 pnpm check        # TypeScript + svelte-check
 pnpm test         # Vitest
 pnpm test:e2e     # Playwright
-pnpm lint         # Prettier --check (CI enforced)
-pnpm format       # Prettier write
+pnpm lint         # Biome lint + import order (CI enforced)
+pnpm format       # Biome format write
 pnpm build        # Build for Cloudflare Workers
 pnpm preview      # Wrangler preview against .svelte-kit/cloudflare
 ```

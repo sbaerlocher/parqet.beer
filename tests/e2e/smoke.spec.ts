@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { expect, test } from '@playwright/test';
 
 test.describe('parqet.beer smoke', () => {
   test('landing page renders with connect button', async ({ page }) => {

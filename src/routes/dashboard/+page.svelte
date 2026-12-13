@@ -2,40 +2,40 @@
 <script lang="ts">
   import { untrack } from 'svelte';
   import { fade } from 'svelte/transition';
-  import { goto } from '$app/navigation';
-  import {
-    BEVERAGES,
-    BEVERAGE_CATEGORIES,
-    CATEGORY_EMOJI,
-    SUPPORTED_CURRENCIES,
-    type BeverageCategory,
-    type Currency,
-  } from '#lib/data/beverages';
   import { calculateEquivalents, calculateFunStats, formatNumber } from '#lib/calculator';
-  import { countryFlag, convert, FX_FALLBACK, isUsableRates, type FxRates } from '#lib/fx';
-  import { DATA_UPDATED_AT, formatDataDate } from '#lib/data-freshness';
-  import CurrencyToggle from '#lib/components/CurrencyToggle.svelte';
-  import CountUp from '#lib/components/CountUp.svelte';
+  import AchievementToast from '#lib/components/AchievementToast.svelte';
   import BeerGlass from '#lib/components/BeerGlass.svelte';
   import CoffeeGlass from '#lib/components/CoffeeGlass.svelte';
-  import SmoothieGlass from '#lib/components/SmoothieGlass.svelte';
-  import WhiskyGlass from '#lib/components/WhiskyGlass.svelte';
+  import CountUp from '#lib/components/CountUp.svelte';
+  import CurrencyToggle from '#lib/components/CurrencyToggle.svelte';
   import LocaleToggle from '#lib/components/LocaleToggle.svelte';
-  import ThemeToggle from '#lib/components/ThemeToggle.svelte';
-  import ShareButton from '#lib/components/ShareButton.svelte';
   import NoteBadge from '#lib/components/NoteBadge.svelte';
+  import ShareButton from '#lib/components/ShareButton.svelte';
+  import SmoothieGlass from '#lib/components/SmoothieGlass.svelte';
   import StreakBadge from '#lib/components/StreakBadge.svelte';
-  import AchievementToast from '#lib/components/AchievementToast.svelte';
-  import { setPortfolioStats } from '#lib/stores/achievements';
-  import { t, locale } from '#lib/stores/locale';
+  import ThemeToggle from '#lib/components/ThemeToggle.svelte';
+  import WhiskyGlass from '#lib/components/WhiskyGlass.svelte';
   import {
-    getBeverageOfTheDay,
+    BEVERAGE_CATEGORIES,
+    BEVERAGES,
+    type BeverageCategory,
+    CATEGORY_EMOJI,
+    type Currency,
+    SUPPORTED_CURRENCIES,
+  } from '#lib/data/beverages';
+  import { DATA_UPDATED_AT, formatDataDate } from '#lib/data-freshness';
+  import { demoTotals } from '#lib/demo';
+  import {
     getAllBadges,
+    getBeverageOfTheDay,
     getFunComparisons,
     getMilestoneBadge,
     getNextMilestone,
   } from '#lib/fun';
-  import { demoTotals } from '#lib/demo';
+  import { convert, countryFlag, FX_FALLBACK, type FxRates, isUsableRates } from '#lib/fx';
+  import { setPortfolioStats } from '#lib/stores/achievements';
+  import { locale, t } from '#lib/stores/locale';
+  import { goto } from '$app/navigation';
   import type { PageData } from './$types';
 
   let { data }: { data: PageData } = $props();
@@ -224,20 +224,22 @@
   const glassFill = $derived.by(() => {
     if (botdCount <= 0) return 0.05;
     const badges = getAllBadges(activeCategory, $locale);
-    if (badges.length === 0) return 0.5;
-    const maxThreshold = badges[badges.length - 1]!.threshold;
+    const last = badges.at(-1);
+    if (!last) return 0.5;
+    const maxThreshold = last.threshold;
     // Above max badge → full glass
     if (botdCount >= maxThreshold) return 0.95;
     // Find current tier and interpolate between thresholds
     // Each tier maps to a segment of the glass (e.g. 6 tiers → ~15% each)
     const tierSize = 0.9 / badges.length;
-    for (let i = 0; i < badges.length; i++) {
-      const upper = badges[i]!.threshold;
-      const lower = i === 0 ? 0 : badges[i - 1]!.threshold;
+    let lower = 0;
+    for (const [i, badge] of badges.entries()) {
+      const upper = badge.threshold;
       if (botdCount < upper) {
         const progress = (botdCount - lower) / (upper - lower);
         return Math.max(0.05, 0.05 + i * tierSize + progress * tierSize);
       }
+      lower = upper;
     }
     return 0.95;
   });
@@ -405,15 +407,15 @@
        Keep it out of the index so search results never point at the sample
        portfolio instead of the landing page. -->
   {#if isDemo}
-    <meta name="robots" content="noindex" />
+    <meta name="robots" content="noindex">
   {/if}
 </svelte:head>
 
-<div class="min-h-screen" style="background: var(--paper); color: var(--ink)">
+<div class="min-h-screen" style="background: var(--paper); color: var(--ink);">
   <!-- header -->
   <header
     class="sticky top-0 z-30 px-4 sm:px-7 py-3"
-    style="background: var(--header-bg); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border)"
+    style="background: var(--header-bg); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border);"
   >
     <div class="max-w-[1200px] mx-auto flex items-center justify-between gap-3 sm:gap-5">
       <div class="flex items-center gap-2 sm:gap-3.5 min-w-0">
@@ -430,7 +432,7 @@
           <!-- equation chip (R12) -->
           <div
             class="hidden sm:inline-flex items-center gap-2 py-1 px-2.5 rounded-full"
-            style="background: var(--accent); border: 1px solid var(--border)"
+            style="background: var(--accent); border: 1px solid var(--border);"
           >
             <span class="font-mono tabular-nums text-xs text-amber-800">
               {showValue
@@ -454,6 +456,7 @@
         <CurrencyToggle bind:currency />
         <!-- eye toggle -->
         <button
+          type="button"
           onclick={() => (showValue = !showValue)}
           class="inline-flex items-center justify-center w-[30px] h-7 rounded-md"
           style="background: var(--accent); border: 1px solid var(--border); color: var(--highlight); font-size: 13px"
@@ -468,7 +471,7 @@
           {showValue ? '👁' : '👁‍🗨'}
         </button>
         {#if isDemo}
-          <a href="/api/auth/login" class="btn btn-ghost text-[13px]" style="padding: 6px 8px">
+          <a href="/api/auth/login" class="btn btn-ghost text-[13px]" style="padding: 6px 8px;">
             <span class="hidden sm:inline">{$t.demoConnect}</span>
             <span class="sm:hidden text-base">🔗</span>
           </a>
@@ -477,7 +480,7 @@
             <button
               type="submit"
               class="btn btn-ghost text-[13px]"
-              style="padding: 6px 8px"
+              style="padding: 6px 8px;"
               title={$t.logout}
             >
               <span class="hidden sm:inline">{$t.logout}</span>
@@ -495,7 +498,7 @@
     {#if isDemo}
       <div
         class="mb-5 flex items-center justify-between gap-3 flex-wrap rounded-[10px] px-4 py-2.5"
-        style="background: var(--accent); border: 1px dashed var(--accent-hover)"
+        style="background: var(--accent); border: 1px dashed var(--accent-hover);"
       >
         <span class="font-mono text-[11px] sm:text-xs text-amber-800">🧪 {$t.demoBanner}</span>
         <a
@@ -539,6 +542,7 @@
             >
               {#each portfolios as p (p.id)}
                 <button
+                  type="button"
                   onclick={() => togglePortfolio(p.id)}
                   class="py-1.5 px-2.5 sm:px-3.5 rounded-full text-[12px] sm:text-[13px] font-semibold transition-all whitespace-nowrap inline-flex items-center gap-1 sm:gap-1.5 shrink-0"
                   style={selectedIds.has(p.id)
@@ -571,7 +575,7 @@
             {#if activeCategory === card.key}
               <div
                 class="absolute top-0 left-0 right-0 h-0.5"
-                style="background: var(--amber-600, #d97706)"
+                style="background: var(--amber-600, #d97706);"
               ></div>
             {/if}
             <span class="text-2xl">{card.emoji}</span>
@@ -587,7 +591,7 @@
         <!-- Hero card -->
         <div
           class="col-span-12 lg:col-span-8 bier-card p-4 sm:p-7 min-h-[220px] sm:min-h-[260px] flex flex-col justify-between relative overflow-hidden"
-          style="background: linear-gradient(135deg, var(--gradient-hero-from) 0%, var(--gradient-hero-to) 100%)"
+          style="background: linear-gradient(135deg, var(--gradient-hero-from) 0%, var(--gradient-hero-to) 100%);"
         >
           <!-- Share button as tab (hangs from top edge) -->
           {#if beverageOfTheDay}
@@ -617,24 +621,24 @@
           <div>
             <div
               class="font-display tabular-nums font-bold text-amber-950 tracking-[-0.05em] leading-[0.9]"
-              style="font-size: clamp(40px, 10vw, 120px)"
+              style="font-size: clamp(40px, 10vw, 120px);"
             >
               <CountUp value={botdCount} />
             </div>
             <div class="font-mono text-base text-amber-700 mt-1.5 tracking-wide">
               × {beverageOfTheDay?.beverage.name || '—'}
-              <span style="color: var(--muted)">({beverageOfTheDay?.beverage.size || ''})</span>
+              <span style="color: var(--muted);">({beverageOfTheDay?.beverage.size || ''})</span>
             </div>
           </div>
           <!-- Formula as ticket footer -->
           <div
             class="mt-3 pt-3 flex justify-between items-center"
-            style="border-top: 1px dashed var(--border)"
+            style="border-top: 1px dashed var(--border);"
           >
             <span
               data-testid="hero-formula"
               class="font-mono text-[10px] tracking-wide"
-              style="color: var(--muted)"
+              style="color: var(--muted);"
             >
               {showValue
                 ? `${formatNumber(Math.round(displayValue), $locale)} ${currency}`
@@ -672,18 +676,23 @@
           <div class="eyebrow mb-3.5">{$t.eyebrowRunRate}</div>
           {#if funStats}
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-3.5">
-              {#each [{ k: funStats.perDay, l: $t.perDay, sub: '/d' }, { k: funStats.perWeek, l: $t.perWeek, sub: '/w' }, { k: funStats.perMonth, l: $t.perMonth, sub: '/mo' }, { k: funStats.perYear, l: $t.perYear, sub: '/y' }] as stat (stat.sub)}
+              {#each [
+                { k: funStats.perDay, l: $t.perDay, sub: '/d' },
+                { k: funStats.perWeek, l: $t.perWeek, sub: '/w' },
+                { k: funStats.perMonth, l: $t.perMonth, sub: '/mo' },
+                { k: funStats.perYear, l: $t.perYear, sub: '/y' },
+              ] as stat (stat.sub)}
                 <div
-                  style="border-left: 2px solid var(--amber-300, #fcd34d); padding-left: 10px; min-width: 0"
+                  style="border-left: 2px solid var(--amber-300, #fcd34d); padding-left: 10px; min-width: 0;"
                 >
                   <div class="font-mono text-[10px] text-amber-600 tracking-widest">{stat.sub}</div>
                   <div
                     class="font-display tabular-nums font-bold text-amber-950 leading-tight overflow-hidden text-ellipsis whitespace-nowrap"
-                    style="font-size: clamp(18px, 2.5vw, 24px)"
+                    style="font-size: clamp(18px, 2.5vw, 24px);"
                   >
                     {formatNumber(stat.k, $locale)}
                   </div>
-                  <div class="text-[11px]" style="color: var(--muted)">{stat.l}</div>
+                  <div class="text-[11px]" style="color: var(--muted);">{stat.l}</div>
                 </div>
               {/each}
             </div>
@@ -698,13 +707,13 @@
               <div class="text-[44px]">{badge.icon}</div>
               <div class="flex-1">
                 <div class="font-display font-bold text-lg text-amber-950">{badge.title}</div>
-                <div class="font-mono text-[11px] mt-0.5" style="color: var(--muted)">
+                <div class="font-mono text-[11px] mt-0.5" style="color: var(--muted);">
                   {badge.description}
                 </div>
               </div>
             </div>
           {:else}
-            <div style="color: var(--muted)">
+            <div style="color: var(--muted);">
               {$t.noRank}
             </div>
           {/if}
@@ -718,7 +727,7 @@
               </div>
               <div
                 class="mt-1.5 h-2 rounded overflow-hidden relative"
-                style="background: var(--accent)"
+                style="background: var(--accent);"
               >
                 <div
                   class="h-full transition-all duration-500"
@@ -736,7 +745,7 @@
         <div class="col-span-12 lg:col-span-7 bier-card p-4 sm:p-6">
           <div class="flex justify-between items-center mb-2">
             <span class="eyebrow">{$t.eyebrowBeverageOfDay}</span>
-            <span class="font-mono text-[10px]" style="color: var(--muted)">day #{dayIndex}</span>
+            <span class="font-mono text-[10px]" style="color: var(--muted);">day #{dayIndex}</span>
           </div>
           {#if beverageOfTheDay}
             <div class="text-[13px] text-amber-700 italic mb-2.5">{beverageOfTheDay.quote}</div>
@@ -750,7 +759,7 @@
                     <NoteBadge note={beverageOfTheDay.beverage.note} variant="prominent" />
                   {/if}
                 </div>
-                <div class="font-mono text-xs mt-1" style="color: var(--muted)">
+                <div class="font-mono text-xs mt-1" style="color: var(--muted);">
                   {countryFlag(beverageOfTheDay.beverage.country)}
                   {beverageOfTheDay.beverage.size} · {beverageOfTheDay.beverage.price.toFixed(2)}
                   {beverageOfTheDay.beverage.currency}
@@ -801,7 +810,7 @@
             <div class="font-display font-bold text-[22px] text-amber-950 mt-2">
               {$t.noFreeBeer}
             </div>
-            <div class="font-mono text-[11px] mt-1.5" style="color: var(--muted)">
+            <div class="font-mono text-[11px] mt-1.5" style="color: var(--muted);">
               {$t.noFreeBeerHint}
             </div>
           {/if}
@@ -862,7 +871,11 @@
                 ></div>
                 <div class="relative flex items-center justify-between gap-2">
                   <div class="flex items-center gap-2 min-w-0">
-                    <button class="shrink-0 cursor-pointer" onclick={() => toggleFavorite(b.name)}>
+                    <button
+                      type="button"
+                      class="shrink-0 cursor-pointer"
+                      onclick={() => toggleFavorite(b.name)}
+                    >
                       <span style="font-size: 14px; opacity: {isFav ? 1 : 0.25}">
                         {isFav ? '\u2605' : '\u2606'}
                       </span>
@@ -875,7 +888,7 @@
                         {#if isBotd}
                           <span
                             class="font-mono text-[8px] py-0.5 px-1 rounded font-bold tracking-widest shrink-0"
-                            style="background: var(--amber-600, #d97706); color: white"
+                            style="background: var(--amber-600, #d97706); color: white;"
                           >
                             BOTD
                           </span>
@@ -885,7 +898,7 @@
                           <NoteBadge note={b.note} variant="icon" />
                         {/if}
                       </div>
-                      <div class="font-mono text-[10px]" style="color: var(--muted)">
+                      <div class="font-mono text-[10px]" style="color: var(--muted);">
                         {b.size} · {b.price.toFixed(2)}
                         {b.currency}
                       </div>
@@ -903,32 +916,32 @@
           <!-- Desktop: grid table -->
           <div
             class="hidden sm:grid"
-            style="grid-template-columns: auto auto 1fr auto auto auto; font-size: 13px"
+            style="grid-template-columns: auto auto 1fr auto auto auto; font-size: 13px;"
           >
             <!-- header -->
-            <div class="px-1.5 py-2" style="border-bottom: 1px solid var(--border)"></div>
-            <div class="px-1.5 py-2" style="border-bottom: 1px solid var(--border)"></div>
+            <div class="px-1.5 py-2" style="border-bottom: 1px solid var(--border);"></div>
+            <div class="px-1.5 py-2" style="border-bottom: 1px solid var(--border);"></div>
             <div
               class="font-mono px-3 py-2 text-amber-700 text-[10px] tracking-widest"
-              style="border-bottom: 1px solid var(--border)"
+              style="border-bottom: 1px solid var(--border);"
             >
               NAME
             </div>
             <div
               class="font-mono px-3 py-2 text-amber-700 text-[10px] tracking-widest text-right"
-              style="border-bottom: 1px solid var(--border)"
+              style="border-bottom: 1px solid var(--border);"
             >
               SIZE
             </div>
             <div
               class="font-mono px-3 py-2 text-amber-700 text-[10px] tracking-widest text-right"
-              style="border-bottom: 1px solid var(--border)"
+              style="border-bottom: 1px solid var(--border);"
             >
               PRICE
             </div>
             <div
               class="font-mono px-3 py-2 text-amber-700 text-[10px] tracking-widest text-right"
-              style="border-bottom: 1px solid var(--border)"
+              style="border-bottom: 1px solid var(--border);"
             >
               COUNT
             </div>
@@ -940,6 +953,7 @@
               {@const isBotd = beverageOfTheDay?.beverage.name === b.name}
               {@const rowBg = isBotd ? 'rgba(217, 119, 6, 0.08)' : 'transparent'}
               <button
+                type="button"
                 class="px-1.5 py-2.5 text-center cursor-pointer transition-opacity hover:opacity-70"
                 style="border-bottom: 1px dashed var(--border); background: {rowBg}; border-left: none; border-right: none; border-top: none"
                 onclick={() => toggleFavorite(b.name)}
@@ -974,7 +988,7 @@
                   {#if isBotd}
                     <span
                       class="font-mono text-[9px] py-0.5 px-1.5 rounded font-bold tracking-widest"
-                      style="background: var(--amber-600, #d97706); color: white"
+                      style="background: var(--amber-600, #d97706); color: white;"
                     >
                       BOTD
                     </span>
@@ -1010,7 +1024,7 @@
         {#if dataAsOf}
           <!-- Freshness of the price data above. `datetime` carries the raw
                ISO value for screen readers and crawlers. -->
-          <div class="mt-2.5 text-xs" style="color: var(--muted)">
+          <div class="mt-2.5 text-xs" style="color: var(--muted);">
             {$t.dataAsOf}
             <time datetime={DATA_UPDATED_AT} class="font-mono tabular-nums">{dataAsOf}</time>
           </div>
@@ -1020,7 +1034,7 @@
       <!-- legal bar -->
       <div
         class="mt-15 px-5.5 py-4.5 rounded-[10px]"
-        style="background: var(--accent); border: 1px dashed var(--accent-hover)"
+        style="background: var(--accent); border: 1px dashed var(--accent-hover);"
       >
         <div class="font-mono text-[10px] text-amber-800 tracking-widest mb-1.5">
           {$t.eyebrowLegalDisclaimer}
@@ -1043,7 +1057,7 @@
       <!-- footer -->
       <div
         class="mt-7 flex flex-col sm:flex-row justify-between items-center gap-2 text-xs"
-        style="color: var(--muted)"
+        style="color: var(--muted);"
       >
         <div class="font-mono text-center sm:text-left">
           © 2026 · parqet.beer · Not affiliated with Parqet Fintech GmbH

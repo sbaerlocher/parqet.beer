@@ -10,17 +10,17 @@
  * localStorage (client-only, best-effort — same trade-offs as the streak
  * store). No server state.
  */
-import { writable, derived, type Readable } from 'svelte/store';
-import { browser } from '$app/env';
-import { streak } from '#lib/stores/streak';
+import { derived, type Readable, writable } from 'svelte/store';
 import {
-  allAchievements,
-  unlockedAchievements,
-  unlockedIds,
   type Achievement,
   type AchievementId,
   type AchievementInput,
+  allAchievements,
+  unlockedAchievements,
+  unlockedIds,
 } from '#lib/achievements';
+import { streak } from '#lib/stores/streak';
+import { browser } from '$app/env';
 
 const SEEN_KEY = 'achievements-seen';
 
@@ -93,7 +93,7 @@ export const seenIds: ReadonlySet<AchievementId> = seen;
 export const newlyUnlocked: Readable<AchievementId[]> = derived(input, ($input) => {
   const fresh = unlockedIds($input).filter((id) => !seen.has(id));
   if (fresh.length > 0) {
-    fresh.forEach((id) => seen.add(id));
+    for (const id of fresh) seen.add(id);
     saveSeen(seen);
   }
   return fresh;

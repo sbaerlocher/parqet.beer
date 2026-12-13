@@ -1,5 +1,5 @@
-import { describe, it, expect } from 'vitest';
-import { generateCodeVerifier, generateCodeChallenge, generateState } from '../src/lib/server/pkce';
+import { describe, expect, it } from 'vitest';
+import { generateCodeChallenge, generateCodeVerifier, generateState } from '../src/lib/server/pkce';
 
 describe('PKCE utilities', () => {
   it('generates a URL-safe code verifier of sufficient length', () => {

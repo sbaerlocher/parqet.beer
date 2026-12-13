@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: MIT
 import { json } from '@sveltejs/kit';
-import type { RequestHandler } from './$types';
-import { assertE2e } from '../guard';
 import { E2E_USER_ID } from '../fixtures';
+import { assertE2e } from '../guard';
+import type { RequestHandler } from './$types';
 
 /**
  * Stand-in for Parqet's `/user`.

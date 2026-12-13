@@ -1,10 +1,11 @@
 // SPDX-License-Identifier: MIT
-import { error, json } from '@sveltejs/kit';
+
 import { env } from 'cloudflare:workers';
-import type { RequestHandler } from './$types';
-import { getPortfolios, ParqetAuthError } from '#lib/server/parqet-client';
-import { getCached } from '#lib/server/kv-cache';
+import { error, json } from '@sveltejs/kit';
 import { clearSessionCookie, clearUserKv } from '#lib/server/auth';
+import { getCached } from '#lib/server/kv-cache';
+import { getPortfolios, ParqetAuthError } from '#lib/server/parqet-client';
+import type { RequestHandler } from './$types';
 
 export const GET: RequestHandler = async ({ locals, cookies, url }) => {
   if (!locals.session) error(401, 'Unauthorized');

@@ -1,5 +1,5 @@
-import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { get } from 'svelte/store';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 // The achievements store persists a "seen" set in localStorage and guards
 // every access behind SvelteKit's `browser` flag. Unit tests run in the `node`
@@ -27,7 +27,12 @@ async function loadStore(streakDays = 0) {
   // A deterministic streak store instead of the localStorage-backed one, so
   // the combining logic is tested in isolation from the streak persistence.
   vi.doMock('#lib/stores/streak', () => ({
-    streak: { subscribe: (run: (v: number) => void) => (run(streakDays), () => {}) },
+    streak: {
+      subscribe: (run: (v: number) => void) => {
+        run(streakDays);
+        return () => {};
+      },
+    },
   }));
   return await import('../src/lib/stores/achievements');
 }
@@ -97,11 +102,17 @@ describe('achievements store', () => {
     vi.doUnmock('$app/env');
     vi.doMock('$app/env', () => ({ browser: false }));
     vi.doMock('#lib/stores/streak', () => ({
-      streak: { subscribe: (run: (v: number) => void) => (run(0), () => {}) },
+      streak: {
+        subscribe: (run: (v: number) => void) => {
+          run(0);
+          return () => {};
+        },
+      },
     }));
     vi.unstubAllGlobals(); // no localStorage on the server
-    const { unlocked, newlyUnlocked, setPortfolioStats } =
-      await import('../src/lib/stores/achievements');
+    const { unlocked, newlyUnlocked, setPortfolioStats } = await import(
+      '../src/lib/stores/achievements'
+    );
     expect(() => setPortfolioStats(10_000, 100)).not.toThrow();
     expect(get(unlocked).map((a) => a.id)).toEqual(
       expect.arrayContaining(['first-beer-after-1k', 'portfolio-10k'])

@@ -1,17 +1,18 @@
 // SPDX-License-Identifier: MIT
-import { redirect, error } from '@sveltejs/kit';
+
 import { env } from 'cloudflare:workers';
-import type { RequestHandler } from './$types';
-import { exchangeCodeForTokens, getUserInfo } from '#lib/server/parqet-client';
+import { error, redirect } from '@sveltejs/kit';
 import {
-  setSessionCookie,
-  storeTokens,
-  requireAuthEnv,
-  resolveSessionSecret,
-  resolveOrigin,
   OAUTH_STATE_COOKIE,
   OAUTH_VERIFIER_COOKIE,
+  requireAuthEnv,
+  resolveOrigin,
+  resolveSessionSecret,
+  setSessionCookie,
+  storeTokens,
 } from '#lib/server/auth';
+import { exchangeCodeForTokens, getUserInfo } from '#lib/server/parqet-client';
+import type { RequestHandler } from './$types';
 
 export const GET: RequestHandler = async ({ url, cookies, request }) => {
   requireAuthEnv(env, [

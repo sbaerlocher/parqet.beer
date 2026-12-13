@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { expect, test } from '@playwright/test';
 
 test.describe('demo mode', () => {
   test('demo dashboard is reachable without a session', async ({ page }) => {
