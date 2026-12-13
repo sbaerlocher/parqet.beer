@@ -102,8 +102,8 @@ just build            # Build for Cloudflare Workers
 just check            # TypeScript + Svelte check
 just test             # Vitest (unit tests)
 just e2e              # Playwright (E2E tests)
-just lint             # Prettier check + ESLint
-just fmt              # Prettier write
+just lint             # Biome lint + import order
+just fmt              # Biome format write
 ```
 
 Without DDE, call the pnpm scripts directly — the recipes above delegate to
@@ -115,8 +115,8 @@ pnpm build            # Build for Cloudflare Workers
 pnpm preview          # Local preview via wrangler
 pnpm check            # TypeScript + Svelte check
 pnpm test             # Vitest (unit tests)
-pnpm lint             # Prettier check
-pnpm format           # Prettier write
+pnpm lint             # Biome lint + import order
+pnpm format           # Biome format write
 pnpm generate:assets  # SVG → PNG (favicon, OG image) re-render
 ```
 

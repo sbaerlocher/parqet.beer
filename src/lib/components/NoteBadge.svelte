@@ -19,7 +19,7 @@
 {#if variant === 'prominent'}
   <span
     class="font-mono text-[12px] py-1 px-2.5 rounded-full font-semibold tracking-wide inline-flex items-center gap-1"
-    style="background: var(--amber-600, #d97706); color: #fffdf7"
+    style="background: var(--amber-600, #d97706); color: #fffdf7;"
     aria-label={text}
   >
     <span aria-hidden="true">♥</span>
@@ -28,7 +28,7 @@
 {:else if variant === 'icon'}
   <span
     class="font-mono text-[11px] py-0.5 px-1.5 rounded font-semibold tracking-wide shrink-0"
-    style="background: var(--accent); color: var(--amber-800, #92400e); border: 1px solid var(--border)"
+    style="background: var(--accent); color: var(--amber-800, #92400e); border: 1px solid var(--border);"
     aria-label={text}
     title={text}
   >
@@ -37,7 +37,7 @@
 {:else}
   <span
     class="font-mono text-[11px] py-0.5 px-2 rounded font-semibold tracking-wide inline-flex items-center gap-1"
-    style="background: var(--accent); color: var(--amber-800, #92400e); border: 1px solid var(--border)"
+    style="background: var(--accent); color: var(--amber-800, #92400e); border: 1px solid var(--border);"
     aria-label={text}
   >
     <span aria-hidden="true">♥</span>

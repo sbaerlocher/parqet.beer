@@ -14,7 +14,7 @@ Humorous web app that converts a Parqet user's portfolio value into beers, coffe
 - **Storage**: Cloudflare KV (`PARQET_KV`)
 - **Validation**: Zod
 - **Testing**: Vitest
-- **Formatting**: Prettier + prettier-plugin-svelte
+- **Lint + Format**: Biome (`biome.json`, Svelte via HTML full support)
 
 ## Architecture
 
@@ -77,8 +77,8 @@ dde project:exec pnpm check:watch         # svelte-check in watch mode
 dde project:exec pnpm test                # Vitest
 dde project:exec pnpm test:watch          # Vitest watch
 dde project:exec pnpm test:e2e            # Playwright
-dde project:exec pnpm lint                # Prettier --check (CI enforced)
-dde project:exec pnpm format              # Prettier
+dde project:exec pnpm lint                # Biome lint + import order (CI enforced)
+dde project:exec pnpm format              # Biome format
 dde project:exec pnpm generate:assets     # OG image / favicons from scripts/generate-assets.mjs
 ```
 

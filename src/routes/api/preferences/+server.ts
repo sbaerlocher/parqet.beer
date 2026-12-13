@@ -1,9 +1,10 @@
 // SPDX-License-Identifier: MIT
+
+import { env } from 'cloudflare:workers';
 import { error, json } from '@sveltejs/kit';
 import { z } from 'zod';
-import { env } from 'cloudflare:workers';
-import type { RequestHandler } from './$types';
 import { SUPPORTED_CURRENCIES } from '#lib/fx';
+import type { RequestHandler } from './$types';
 
 const PreferencesSchema = z.object({
   currency: z.enum(SUPPORTED_CURRENCIES),

@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: MIT
-import { redirect, error } from '@sveltejs/kit';
+
 import { env } from 'cloudflare:workers';
-import type { RequestHandler } from './$types';
+import { error, redirect } from '@sveltejs/kit';
 import { clearSessionCookie, clearUserKv, resolveOrigin } from '#lib/server/auth';
+import type { RequestHandler } from './$types';
 
 export const POST: RequestHandler = async ({ cookies, locals, request, url }) => {
   // Defence in depth on top of SvelteKit's built-in form-POST CSRF check.

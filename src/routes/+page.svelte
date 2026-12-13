@@ -1,12 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 <script lang="ts">
-  import { page } from '$app/state';
-  import { t } from '#lib/stores/locale';
-  import { locale } from '#lib/stores/locale';
   import LocaleToggle from '#lib/components/LocaleToggle.svelte';
-  import ThemeToggle from '#lib/components/ThemeToggle.svelte';
   import RotatingTagline from '#lib/components/RotatingTagline.svelte';
+  import ThemeToggle from '#lib/components/ThemeToggle.svelte';
   import { BEVERAGES } from '#lib/data/beverages';
+  import { locale, t } from '#lib/stores/locale';
+  import { page } from '$app/state';
 
   const authenticated = $derived(page.data.authenticated === true);
 
@@ -65,7 +64,7 @@
   const taglines = $derived($locale === 'de' ? taglinesDe : taglinesEn);
 </script>
 
-<div class="min-h-screen" style="background: var(--paper); color: var(--ink)">
+<div class="min-h-screen" style="background: var(--paper); color: var(--ink);">
   <div class="max-w-[1200px] mx-auto px-4 sm:px-7 py-6 pb-15">
     <!-- top bar -->
     <div class="flex justify-between items-center mb-10 sm:mb-15">
@@ -81,9 +80,8 @@
         </span>
         <span
           class="hidden sm:inline font-mono text-[11px] text-amber-700 py-0.5 px-2 rounded ml-2"
-          style="background: var(--accent)"
-        >
-        </span>
+          style="background: var(--accent);"
+        > </span>
       </div>
       <div class="flex items-center gap-2">
         <ThemeToggle />
@@ -94,20 +92,18 @@
     <!-- hero -->
     <div class="grid grid-cols-1 lg:grid-cols-[1.2fr_1fr] gap-10 sm:gap-15 items-center">
       <div>
-        <div class="font-mono text-xs text-amber-700 mb-3.5">
-          // {$t.heroEyebrow}
-        </div>
+        <div class="font-mono text-xs text-amber-700 mb-3.5">// {$t.heroEyebrow}</div>
 
         <h1
           class="font-display font-bold text-amber-950 leading-[0.9] tracking-[-0.045em]"
-          style="font-size: clamp(56px, 8vw, 96px)"
+          style="font-size: clamp(56px, 8vw, 96px);"
         >
-          Count<br />
-          <span class="text-amber-600">beers</span>,<br />
+          Count<br>
+          <span class="text-amber-600">beers</span>,<br>
           not P/E.
         </h1>
 
-        <div class="mt-7 max-w-[460px] text-lg leading-relaxed" style="color: var(--ink-soft)">
+        <div class="mt-7 max-w-[460px] text-lg leading-relaxed" style="color: var(--ink-soft);">
           <RotatingTagline {taglines} />
         </div>
 
@@ -116,14 +112,14 @@
             href={authenticated ? '/dashboard' : '/api/auth/login'}
             data-testid="hero-cta"
             class="btn btn-primary"
-            style="padding: 14px 22px; font-size: 15px; border-radius: 10px"
+            style="padding: 14px 22px; font-size: 15px; border-radius: 10px;"
           >
             <img
               src="https://developer.parqet.com/img/parqet-icon-trans.svg"
               alt=""
               aria-hidden="true"
-              style="width: 20px; height: 20px"
-            />
+              style="width: 20px; height: 20px;"
+            >
             {authenticated ? $t.openDashboardButton : $t.connectButton} →
           </a>
           {#if !authenticated}
@@ -131,24 +127,22 @@
               href="/dashboard?demo=1"
               data-testid="hero-demo"
               class="btn btn-ghost"
-              style="padding: 14px 22px; font-size: 15px; border-radius: 10px"
+              style="padding: 14px 22px; font-size: 15px; border-radius: 10px;"
             >
               🧪 {$t.tryDemo}
             </a>
           {/if}
-          <span class="font-mono text-xs text-amber-700">
-            🔒 {$t.readOnly}
-          </span>
+          <span class="font-mono text-xs text-amber-700"> 🔒 {$t.readOnly} </span>
         </div>
 
         <!-- live terminal strip -->
         <div
           class="mt-12 rounded-[10px] overflow-hidden"
-          style="border: 1px solid var(--border); background: var(--card)"
+          style="border: 1px solid var(--border); background: var(--card);"
         >
           <div
             class="px-3.5 py-2 flex justify-between items-center"
-            style="background: var(--accent); border-bottom: 1px solid var(--border)"
+            style="background: var(--accent); border-bottom: 1px solid var(--border);"
           >
             <span class="font-mono text-[11px] text-amber-800 tracking-widest">
               {$t.eyebrowBeerIndex}
@@ -156,7 +150,7 @@
             <span class="font-mono text-[10px] text-amber-700">
               <span
                 class="inline-block w-1.5 h-1.5 rounded-full mr-1 ticker-pulse"
-                style="background: var(--success)"
+                style="background: var(--success);"
               ></span>
               {$t.marketsOpen}
             </span>
@@ -202,36 +196,41 @@
       <!-- Hero preview card -->
       <div
         class="relative rounded-2xl p-5 sm:p-7"
-        style="background: var(--card); border: 1px solid var(--border); box-shadow: var(--shadow-hero)"
+        style="background: var(--card); border: 1px solid var(--border); box-shadow: var(--shadow-hero);"
       >
         <div class="flex justify-between items-center mb-4.5">
           <span class="font-mono text-[11px] text-amber-700">// live preview</span>
           <span
             class="font-mono text-[10px] text-amber-800 py-0.5 px-2 rounded-full"
-            style="background: var(--accent)"
+            style="background: var(--accent);"
           >
             DEMO
           </span>
         </div>
-        <div class="font-mono text-xs" style="color: var(--muted)">portfolio.value →</div>
+        <div class="font-mono text-xs" style="color: var(--muted);">portfolio.value →</div>
         <div
           class="font-display font-bold tabular-nums text-amber-950 tracking-tight text-4xl sm:text-5xl"
         >
           48.720 <span class="text-lg sm:text-[22px] text-amber-600">EUR</span>
         </div>
-        <div class="h-px my-4.5" style="background: var(--border)"></div>
-        <div class="font-mono text-xs" style="color: var(--muted)">portfolio.value.in_beer →</div>
+        <div class="h-px my-4.5" style="background: var(--border);"></div>
+        <div class="font-mono text-xs" style="color: var(--muted);">portfolio.value.in_beer →</div>
         <div
           class="font-display font-bold tabular-nums text-amber-700 tracking-[-0.035em]"
-          style="font-size: clamp(40px, 8vw, 64px)"
+          style="font-size: clamp(40px, 8vw, 64px);"
         >
           44.291 🍺
         </div>
         <div class="mt-3.5 flex gap-1.5 flex-wrap">
-          {#each ['🍺 Hopfen-Held', '🌅 121× Jahre Feierabend', '🎪 9× Oktoberfest', '🍻 7.382 Sixpacks'] as pill (pill)}
+          {#each [
+            '🍺 Hopfen-Held',
+            '🌅 121× Jahre Feierabend',
+            '🎪 9× Oktoberfest',
+            '🍻 7.382 Sixpacks',
+          ] as pill (pill)}
             <span
               class="font-mono text-[11px] py-1 px-2 rounded text-amber-800"
-              style="background: var(--accent); border: 1px solid var(--border)"
+              style="background: var(--accent); border: 1px solid var(--border);"
             >
               {pill}
             </span>
@@ -246,13 +245,17 @@
         // {$t.howItWorks}
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        {#each [{ n: '01', title: $t.step01Title, body: $t.step01Body }, { n: '02', title: $t.step02Title, body: $t.step02Body }, { n: '03', title: $t.step03Title, body: $t.step03Body }] as step (step.n)}
+        {#each [
+          { n: '01', title: $t.step01Title, body: $t.step01Body },
+          { n: '02', title: $t.step02Title, body: $t.step02Body },
+          { n: '03', title: $t.step03Title, body: $t.step03Body },
+        ] as step (step.n)}
           <div class="bier-card p-5.5 relative">
             <div class="font-mono font-bold text-[40px] leading-none tracking-tight text-amber-300">
               {step.n}
             </div>
             <div class="font-display font-bold text-lg mt-2">{step.title}</div>
-            <div class="text-[13px] leading-relaxed mt-1" style="color: var(--muted)">
+            <div class="text-[13px] leading-relaxed mt-1" style="color: var(--muted);">
               {step.body}
             </div>
           </div>
@@ -262,11 +265,15 @@
 
     <!-- value props -->
     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-7">
-      {#each [{ emoji: '🍺', title: $t.featureLiveTitle, body: $t.featureLiveBody(beverageCounts) }, { emoji: '🏆', title: $t.featureBadgesTitle, body: $t.featureBadgesBody }, { emoji: '🔒', title: $t.featureSecurityTitle, body: $t.featureSecurityBody }] as card (card.emoji)}
+      {#each [
+        { emoji: '🍺', title: $t.featureLiveTitle, body: $t.featureLiveBody(beverageCounts) },
+        { emoji: '🏆', title: $t.featureBadgesTitle, body: $t.featureBadgesBody },
+        { emoji: '🔒', title: $t.featureSecurityTitle, body: $t.featureSecurityBody },
+      ] as card (card.emoji)}
         <div class="bier-card p-5.5">
           <div class="text-[28px] mb-2.5">{card.emoji}</div>
           <div class="font-display font-bold text-lg mb-1.5">{card.title}</div>
-          <div class="text-[13px] leading-relaxed" style="color: var(--muted)">{card.body}</div>
+          <div class="text-[13px] leading-relaxed" style="color: var(--muted);">{card.body}</div>
         </div>
       {/each}
     </div>
@@ -274,7 +281,7 @@
     <!-- legal bar -->
     <div
       class="mt-15 px-5.5 py-4.5 rounded-[10px]"
-      style="background: var(--accent); border: 1px dashed var(--accent-hover)"
+      style="background: var(--accent); border: 1px dashed var(--accent-hover);"
     >
       <div class="font-mono text-[10px] text-amber-800 tracking-widest mb-1.5">
         {$t.eyebrowLegalDisclaimer}
@@ -289,7 +296,7 @@
     <!-- footer -->
     <div
       class="mt-7 flex flex-col sm:flex-row justify-between items-center gap-2 text-xs"
-      style="color: var(--muted)"
+      style="color: var(--muted);"
     >
       <div class="font-mono text-center sm:text-left">
         © 2026 · parqet.beer · Not affiliated with Parqet Fintech GmbH

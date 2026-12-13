@@ -1,9 +1,9 @@
 <!-- SPDX-License-Identifier: MIT -->
 <script lang="ts">
-  import { page } from '$app/state';
-  import { t } from '#lib/stores/locale';
   import LocaleToggle from '#lib/components/LocaleToggle.svelte';
   import ThemeToggle from '#lib/components/ThemeToggle.svelte';
+  import { t } from '#lib/stores/locale';
+  import { page } from '$app/state';
 
   // Treat anything that isn't 404 as a server-side failure. Route-level
   // errors (400/401/...) are rare in this app — showing the 5xx variant is
@@ -21,7 +21,7 @@
 
 <div
   class="min-h-screen flex flex-col items-center px-4 py-16"
-  style="background: var(--paper); color: var(--ink)"
+  style="background: var(--paper); color: var(--ink);"
 >
   <div class="absolute top-4 right-4 flex items-center gap-2">
     <ThemeToggle />
@@ -54,7 +54,7 @@
           type="button"
           onclick={() => location.reload()}
           class="inline-flex items-center gap-2 text-amber-800 font-semibold px-6 py-3 rounded-lg transition-colors"
-          style="background: var(--card); border: 1px solid var(--border)"
+          style="background: var(--card); border: 1px solid var(--border);"
         >
           ↻ {$t.errorTryAgain}
         </button>

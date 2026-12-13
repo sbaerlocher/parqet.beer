@@ -1,9 +1,9 @@
-import { describe, it, expect } from 'vitest';
-import { DEMO_DATA, demoTotals } from '../src/lib/demo';
+import { describe, expect, it } from 'vitest';
 import { calculateEquivalents } from '../src/lib/calculator';
-import { convert } from '../src/lib/fx';
-import { BEVERAGES, BEVERAGE_CATEGORIES } from '../src/lib/data/beverages';
 import type { Currency } from '../src/lib/data/beverages';
+import { BEVERAGE_CATEGORIES, BEVERAGES } from '../src/lib/data/beverages';
+import { DEMO_DATA, demoTotals } from '../src/lib/demo';
+import { convert } from '../src/lib/fx';
 
 // Every currency the dashboard can display. Keyed off the `Currency` union via
 // `satisfies`, so adding a member there is a compile error here until the

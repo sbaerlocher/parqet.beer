@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { describe, it, expect } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { BEVERAGE_CATEGORIES } from '../src/lib/data/beverages';
 import { beverageSchema } from '../src/lib/data/schema';
 

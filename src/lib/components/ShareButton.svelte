@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: MIT -->
 <script lang="ts">
   import { formatNumber } from '#lib/calculator';
-  import { t, locale } from '#lib/stores/locale';
+  import { locale, t } from '#lib/stores/locale';
 
   let {
     emoji,
@@ -251,7 +251,7 @@
   class="bg-transparent p-0 max-w-2xl w-[calc(100%-2rem)] backdrop:bg-black/50 open:flex open:items-center open:justify-center fixed inset-0 m-auto h-fit"
   aria-label={$t.sharePreview}
 >
-  <div class="rounded-2xl shadow-2xl w-full p-4" style="background: var(--card)">
+  <div class="rounded-2xl shadow-2xl w-full p-4" style="background: var(--card);">
     <p class="text-sm text-amber-600 font-medium mb-3 text-center">
       {$t.sharePreview}
     </p>
@@ -267,7 +267,7 @@
         src={previewUrl}
         alt={$t.sharePreviewAlt(formatNumber(count, $locale), beverageName)}
         class="w-full rounded-lg border border-amber-200 mb-4"
-      />
+      >
     {/if}
     <div class="flex gap-2 justify-center">
       <button
@@ -281,7 +281,7 @@
       <button
         type="button"
         class="px-4 py-2 border text-sm font-medium rounded-lg transition-colors"
-        style="background: var(--card); border-color: var(--border); color: var(--highlight)"
+        style="background: var(--card); border-color: var(--border); color: var(--highlight);"
         onclick={closePreview}
       >
         {$t.shareCancel}

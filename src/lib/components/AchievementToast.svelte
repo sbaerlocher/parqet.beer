@@ -2,9 +2,9 @@
 <script lang="ts">
   import { untrack } from 'svelte';
   import { fly } from 'svelte/transition';
-  import { newlyUnlocked, all } from '#lib/stores/achievements';
-  import { locale } from '#lib/stores/locale';
   import type { Achievement, AchievementId } from '#lib/achievements';
+  import { all, newlyUnlocked } from '#lib/stores/achievements';
+  import { locale } from '#lib/stores/locale';
 
   const DISMISS_MS = 4000;
 
@@ -59,13 +59,13 @@
   {#each toasts as toast (toast.key)}
     <div
       class="flex items-center gap-3 py-2.5 px-4 rounded-lg shadow-lg max-w-xs pointer-events-auto"
-      style="background: var(--card); border: 1px solid var(--highlight); color: var(--highlight)"
+      style="background: var(--card); border: 1px solid var(--highlight); color: var(--highlight);"
       transition:fly={{ x: 24, duration: 250 }}
     >
       <span class="text-2xl shrink-0" aria-hidden="true">{toast.achievement.icon}</span>
       <div class="min-w-0">
         <div class="font-display font-bold text-sm">{toast.achievement.title[$locale]}</div>
-        <div class="text-xs" style="color: var(--muted)">
+        <div class="text-xs" style="color: var(--muted);">
           {toast.achievement.description[$locale]}
         </div>
       </div>

@@ -1,11 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 <script lang="ts">
-  import { locale, t } from '#lib/stores/locale';
   import LocaleToggle from '#lib/components/LocaleToggle.svelte';
   import ThemeToggle from '#lib/components/ThemeToggle.svelte';
+  import { locale, t } from '#lib/stores/locale';
 </script>
 
-<div class="min-h-screen" style="background: var(--paper); color: var(--ink)">
+<div class="min-h-screen" style="background: var(--paper); color: var(--ink);">
   <div class="max-w-3xl mx-auto px-4 sm:px-7 py-6 pb-15">
     <!-- top bar -->
     <div class="flex justify-between items-center mb-10 sm:mb-15">
@@ -37,7 +37,7 @@
           Datenschutz & Datenverarbeitung
         </h1>
 
-        <p class="leading-relaxed mb-8" style="color: var(--ink-soft)">
+        <p class="leading-relaxed mb-8" style="color: var(--ink-soft);">
           parqet.beer ist ein unabhängiges Community-Projekt. Wir nehmen deinen Datenschutz ernst
           und speichern nur das absolut Nötigste. Hier erfährst du genau, welche Daten wir wo
           verarbeiten.
@@ -45,7 +45,7 @@
 
         <section class="mb-8">
           <h2 class="font-display font-bold text-xl text-amber-950 mb-3">1. Was wir tun</h2>
-          <p class="leading-relaxed" style="color: var(--ink-soft)">
+          <p class="leading-relaxed" style="color: var(--ink-soft);">
             Wir verbinden uns via OAuth 2.0 mit deinem Parqet-Konto, lesen deinen Portfoliowert aus
             und rechnen ihn in Getränke (Bier, Kaffee, Smoothie, Whisky) um. Mehr nicht.
           </p>
@@ -55,22 +55,23 @@
           <h2 class="font-display font-bold text-xl text-amber-950 mb-3">
             2. Welche Daten wir verarbeiten
           </h2>
-          <ul class="list-disc list-outside ml-5 space-y-2" style="color: var(--ink-soft)">
+          <ul class="list-disc list-outside ml-5 space-y-2" style="color: var(--ink-soft);">
             <li>
-              <strong>OAuth-Tokens</strong> — Access Token und Refresh Token deiner Parqet-Anbindung,
-              um in deinem Namen Daten abzurufen.
+              <strong>OAuth-Tokens</strong> — Access Token und Refresh Token deiner
+              Parqet-Anbindung, um in deinem Namen Daten abzurufen.
             </li>
             <li>
-              <strong>Nutzer-ID</strong> — Die von Parqet vergebene ID, um deine Tokens und Cache-Einträge
-              zuzuordnen.
+              <strong>Nutzer-ID</strong> — Die von Parqet vergebene ID, um deine Tokens und
+              Cache-Einträge zuzuordnen.
             </li>
             <li>
-              <strong>Portfolio-Daten</strong> — Gesamtwert, Dividenden der letzten 12 Monate, Portfoliowährung
-              und Liste deiner Portfolios. Keine einzelnen Positionen, keine Transaktionen, keine Historie.
+              <strong>Portfolio-Daten</strong> — Gesamtwert, Dividenden der letzten 12 Monate,
+              Portfoliowährung und Liste deiner Portfolios. Keine einzelnen Positionen, keine
+              Transaktionen, keine Historie.
             </li>
             <li>
-              <strong>Session-Cookie</strong> — Ein verschlüsseltes, httpOnly-Cookie (JWE), das deine
-              Session identifiziert. Kein Tracking.
+              <strong>Session-Cookie</strong> — Ein verschlüsseltes, httpOnly-Cookie (JWE), das
+              deine Session identifiziert. Kein Tracking.
             </li>
           </ul>
         </section>
@@ -79,20 +80,20 @@
           <h2 class="font-display font-bold text-xl text-amber-950 mb-3">
             3. Wo wir Daten speichern
           </h2>
-          <p class="leading-relaxed mb-3" style="color: var(--ink-soft)">
+          <p class="leading-relaxed mb-3" style="color: var(--ink-soft);">
             Alle Daten werden ausschliesslich in Cloudflare KV (Key-Value-Store) gespeichert,
             betrieben von Cloudflare, Inc. (USA, mit Rechenzentren in der EU):
           </p>
           <ul
             class="list-disc list-outside ml-5 space-y-1 font-mono text-sm"
-            style="color: var(--ink-soft)"
+            style="color: var(--ink-soft);"
           >
             <li><code>token:{'{userId}'}</code> — OAuth-Tokens, bis zum Ablauf</li>
             <li><code>user:{'{userId}'}</code> — Nutzer-Info, TTL 1 Stunde</li>
             <li><code>portfolios:{'{userId}'}</code> — Portfolio-Liste, TTL 1 Stunde</li>
             <li><code>performance:{'{userId}'}</code> — Portfoliowert, TTL 15 Minuten</li>
           </ul>
-          <p class="text-sm mt-3" style="color: var(--muted)">
+          <p class="text-sm mt-3" style="color: var(--muted);">
             Nach Ablauf der TTL werden die Einträge automatisch gelöscht. Beim Logout werden deine
             Tokens sofort entfernt.
           </p>
@@ -102,7 +103,7 @@
           <h2 class="font-display font-bold text-xl text-amber-950 mb-3">
             4. Woher die Daten kommen
           </h2>
-          <ul class="list-disc list-outside ml-5 space-y-2" style="color: var(--ink-soft)">
+          <ul class="list-disc list-outside ml-5 space-y-2" style="color: var(--ink-soft);">
             <li>
               Dein Portfoliowert, deine Dividenden und Portfolio-Liste kommen ausschliesslich von
               der offiziellen Parqet Connect API (connect.parqet.com).
@@ -121,7 +122,7 @@
 
         <section class="mb-8">
           <h2 class="font-display font-bold text-xl text-amber-950 mb-3">5. Was wir NICHT tun</h2>
-          <ul class="list-disc list-outside ml-5 space-y-2" style="color: var(--ink-soft)">
+          <ul class="list-disc list-outside ml-5 space-y-2" style="color: var(--ink-soft);">
             <li>Kein Tracking, keine Analytics, keine Cookies von Dritten</li>
             <li>Keine Weitergabe deiner Daten an Dritte</li>
             <li>Kein Schreibzugriff auf dein Parqet-Konto (Read-only)</li>
@@ -132,7 +133,7 @@
 
         <section class="mb-8">
           <h2 class="font-display font-bold text-xl text-amber-950 mb-3">6. Deine Rechte</h2>
-          <p class="leading-relaxed" style="color: var(--ink-soft)">
+          <p class="leading-relaxed" style="color: var(--ink-soft);">
             Du kannst dich jederzeit abmelden (Logout) — damit werden deine Tokens sofort aus
             unserem Storage entfernt. Den Zugriff von parqet.beer kannst du zusätzlich direkt in
             deinen Parqet-Kontoeinstellungen widerrufen.
@@ -141,16 +142,18 @@
 
         <section class="mb-8">
           <h2 class="font-display font-bold text-xl text-amber-950 mb-3">7. Open Source</h2>
-          <p class="leading-relaxed" style="color: var(--ink-soft)">
-            Der gesamte Quellcode ist öffentlich auf <a
+          <p class="leading-relaxed" style="color: var(--ink-soft);">
+            Der gesamte Quellcode ist öffentlich auf
+            <a
               href="https://github.com/sbaerlocher/parqet.beer"
               target="_blank"
               rel="noopener noreferrer"
               class="underline transition-colors"
-              style="color: var(--highlight)"
+              style="color: var(--highlight);"
             >
               GitHub
-            </a> einsehbar. Jeder kann prüfen, was genau mit den Daten passiert.
+            </a>
+            einsehbar. Jeder kann prüfen, was genau mit den Daten passiert.
           </p>
         </section>
       {:else}
@@ -159,14 +162,14 @@
           Privacy & Data Processing
         </h1>
 
-        <p class="leading-relaxed mb-8" style="color: var(--ink-soft)">
+        <p class="leading-relaxed mb-8" style="color: var(--ink-soft);">
           parqet.beer is an independent community project. We take your privacy seriously and store
           only what is absolutely necessary. Here is exactly what data we process and where.
         </p>
 
         <section class="mb-8">
           <h2 class="font-display font-bold text-xl text-amber-950 mb-3">1. What we do</h2>
-          <p class="leading-relaxed" style="color: var(--ink-soft)">
+          <p class="leading-relaxed" style="color: var(--ink-soft);">
             We connect to your Parqet account via OAuth 2.0, read your portfolio value and convert
             it into beverages (beer, coffee, smoothie, whisky). Nothing more.
           </p>
@@ -176,42 +179,43 @@
           <h2 class="font-display font-bold text-xl text-amber-950 mb-3">
             2. What data we process
           </h2>
-          <ul class="list-disc list-outside ml-5 space-y-2" style="color: var(--ink-soft)">
+          <ul class="list-disc list-outside ml-5 space-y-2" style="color: var(--ink-soft);">
             <li>
-              <strong>OAuth tokens</strong> — Access token and refresh token from your Parqet connection,
-              used to fetch data on your behalf.
+              <strong>OAuth tokens</strong> — Access token and refresh token from your Parqet
+              connection, used to fetch data on your behalf.
             </li>
             <li>
-              <strong>User ID</strong> — The ID assigned by Parqet to associate your tokens and cache
-              entries.
+              <strong>User ID</strong> — The ID assigned by Parqet to associate your tokens and
+              cache entries.
             </li>
             <li>
-              <strong>Portfolio data</strong> — Total value, dividends over the last 12 months, portfolio
-              currency and list of your portfolios. No individual positions, no transactions, no history.
+              <strong>Portfolio data</strong> — Total value, dividends over the last 12 months,
+              portfolio currency and list of your portfolios. No individual positions, no
+              transactions, no history.
             </li>
             <li>
-              <strong>Session cookie</strong> — An encrypted, httpOnly cookie (JWE) that identifies your
-              session. No tracking.
+              <strong>Session cookie</strong> — An encrypted, httpOnly cookie (JWE) that identifies
+              your session. No tracking.
             </li>
           </ul>
         </section>
 
         <section class="mb-8">
           <h2 class="font-display font-bold text-xl text-amber-950 mb-3">3. Where we store data</h2>
-          <p class="leading-relaxed mb-3" style="color: var(--ink-soft)">
+          <p class="leading-relaxed mb-3" style="color: var(--ink-soft);">
             All data is stored exclusively in Cloudflare KV (key-value store), operated by
             Cloudflare, Inc. (USA, with data centers in the EU):
           </p>
           <ul
             class="list-disc list-outside ml-5 space-y-1 font-mono text-sm"
-            style="color: var(--ink-soft)"
+            style="color: var(--ink-soft);"
           >
             <li><code>token:{'{userId}'}</code> — OAuth tokens, until expiry</li>
             <li><code>user:{'{userId}'}</code> — User info, TTL 1 hour</li>
             <li><code>portfolios:{'{userId}'}</code> — Portfolio list, TTL 1 hour</li>
             <li><code>performance:{'{userId}'}</code> — Portfolio value, TTL 15 minutes</li>
           </ul>
-          <p class="text-sm mt-3" style="color: var(--muted)">
+          <p class="text-sm mt-3" style="color: var(--muted);">
             Entries are automatically deleted after TTL expires. Upon logout, your tokens are
             removed immediately.
           </p>
@@ -221,7 +225,7 @@
           <h2 class="font-display font-bold text-xl text-amber-950 mb-3">
             4. Where the data comes from
           </h2>
-          <ul class="list-disc list-outside ml-5 space-y-2" style="color: var(--ink-soft)">
+          <ul class="list-disc list-outside ml-5 space-y-2" style="color: var(--ink-soft);">
             <li>
               Your portfolio value, dividends and portfolio list come exclusively from the official
               Parqet Connect API (connect.parqet.com).
@@ -240,7 +244,7 @@
 
         <section class="mb-8">
           <h2 class="font-display font-bold text-xl text-amber-950 mb-3">5. What we do NOT do</h2>
-          <ul class="list-disc list-outside ml-5 space-y-2" style="color: var(--ink-soft)">
+          <ul class="list-disc list-outside ml-5 space-y-2" style="color: var(--ink-soft);">
             <li>No tracking, no analytics, no third-party cookies</li>
             <li>No sharing of your data with third parties</li>
             <li>No write access to your Parqet account (read-only)</li>
@@ -251,7 +255,7 @@
 
         <section class="mb-8">
           <h2 class="font-display font-bold text-xl text-amber-950 mb-3">6. Your rights</h2>
-          <p class="leading-relaxed" style="color: var(--ink-soft)">
+          <p class="leading-relaxed" style="color: var(--ink-soft);">
             You can log out at any time — your tokens will be immediately removed from our storage.
             You can additionally revoke access for parqet.beer directly in your Parqet account
             settings.
@@ -260,16 +264,18 @@
 
         <section class="mb-8">
           <h2 class="font-display font-bold text-xl text-amber-950 mb-3">7. Open source</h2>
-          <p class="leading-relaxed" style="color: var(--ink-soft)">
-            The entire source code is publicly available on <a
+          <p class="leading-relaxed" style="color: var(--ink-soft);">
+            The entire source code is publicly available on
+            <a
               href="https://github.com/sbaerlocher/parqet.beer"
               target="_blank"
               rel="noopener noreferrer"
               class="underline transition-colors"
-              style="color: var(--highlight)"
+              style="color: var(--highlight);"
             >
               GitHub
-            </a>. Anyone can verify exactly what happens with the data.
+            </a
+            >. Anyone can verify exactly what happens with the data.
           </p>
         </section>
       {/if}
@@ -277,7 +283,7 @@
       <!-- legal bar -->
       <div
         class="mt-15 px-5.5 py-4.5 rounded-[10px]"
-        style="background: var(--accent); border: 1px dashed var(--accent-hover)"
+        style="background: var(--accent); border: 1px dashed var(--accent-hover);"
       >
         <div class="font-mono text-[10px] text-amber-800 tracking-widest mb-1.5">
           {$t.eyebrowLegalDisclaimer}
@@ -292,7 +298,7 @@
       <!-- footer -->
       <div
         class="mt-7 flex flex-col sm:flex-row justify-between items-center gap-2 text-xs"
-        style="color: var(--muted)"
+        style="color: var(--muted);"
       >
         <div class="font-mono text-center sm:text-left">
           © 2026 · parqet.beer · Not affiliated with Parqet Fintech GmbH

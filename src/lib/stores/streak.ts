@@ -10,8 +10,8 @@
  * and are intentionally out of scope for this MVP — see achievements.ts.
  */
 import { readable } from 'svelte/store';
-import { browser } from '$app/env';
 import { dayIndex, recordVisit, streakFromDays } from '#lib/achievements';
+import { browser } from '$app/env';
 
 const STORAGE_KEY = 'visit-days';
 

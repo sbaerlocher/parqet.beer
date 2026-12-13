@@ -1,9 +1,10 @@
 // SPDX-License-Identifier: MIT
 import beerData from './beer.json';
 import coffeeData from './coffee.json';
+import type { Beverage } from './schema';
 import smoothieData from './smoothie.json';
 import whiskyData from './whisky.json';
-import type { Beverage } from './schema';
+
 export type { Beverage, LocalizedNote } from './schema';
 
 export type BeverageCategory = 'beer' | 'coffee' | 'smoothie' | 'whisky';
@@ -11,7 +12,7 @@ export type BeverageCategory = 'beer' | 'coffee' | 'smoothie' | 'whisky';
 // Display currencies the dashboard can show a portfolio in. Deliberately wider
 // than the beverage price currencies (`beverageSchema.currency`) — see the
 // note in `schema.ts`.
-export { SUPPORTED_CURRENCIES, type Currency } from '../fx';
+export { type Currency, SUPPORTED_CURRENCIES } from '../fx';
 
 export const BEER_PRICES = beerData as Beverage[];
 export const COFFEE_PRICES = coffeeData as Beverage[];

@@ -1,7 +1,7 @@
-import { describe, it, expect } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { calculateEquivalents, calculateFunStats, formatNumber } from '../src/lib/calculator';
-import { convert, FX_FALLBACK, type FxRates } from '../src/lib/fx';
 import type { Beverage } from '../src/lib/data/beverages';
+import { convert, FX_FALLBACK, type FxRates } from '../src/lib/fx';
 
 const RATES: FxRates = { EUR: 1, CHF: 0.95, USD: 1.25, GBP: 0.8 };
 

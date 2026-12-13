@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: MIT
+
+import type { Cookies } from '@sveltejs/kit';
+import { error } from '@sveltejs/kit';
 import * as jose from 'jose';
 import { z } from 'zod';
-import { error } from '@sveltejs/kit';
-import type { Cookies } from '@sveltejs/kit';
 
 /**
  * Check the Cloudflare bindings for the OAuth routes, failing with a defined

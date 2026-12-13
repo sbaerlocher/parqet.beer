@@ -1,4 +1,4 @@
-import { test, expect, type APIResponse } from '@playwright/test';
+import { type APIResponse, expect, test } from '@playwright/test';
 
 // Mirrors `OAUTH_STATE_COOKIE` / `OAUTH_VERIFIER_COOKIE` in
 // `src/lib/server/auth.ts`. Duplicated as literals on purpose: importing from

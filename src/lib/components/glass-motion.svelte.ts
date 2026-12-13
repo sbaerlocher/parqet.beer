@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
-import { Tween } from 'svelte/motion';
+
 import { cubicOut } from 'svelte/easing';
+import { Tween } from 'svelte/motion';
 
 // Shared fill-animation helper for BeerGlass / CoffeeGlass / SmoothieGlass /
 // WhiskyGlass. Animates a single fill ratio in [0.05, 0.95]; each glass

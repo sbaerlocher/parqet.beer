@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 import type { Beverage, LocalizedNote } from './data/beverages';
-import type { Locale } from './i18n';
 import { convert, FX_FALLBACK, type FxRates } from './fx';
+import type { Locale } from './i18n';
 
 export interface BeverageEquivalent {
   name: string;

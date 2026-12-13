@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
-import type { RequestHandler } from './$types';
+
 import { assertE2e } from '../guard';
+import type { RequestHandler } from './$types';
 
 /**
  * Stand-in for Parqet's `/oauth2/authorize`.

@@ -2,7 +2,7 @@
 // Generates raster derivatives (PNG) from SVG sources in static/.
 // Run once when source SVGs change: `node scripts/generate-assets.mjs`
 import { readFileSync, writeFileSync } from 'node:fs';
-import { resolve, dirname } from 'node:path';
+import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Resvg } from '@resvg/resvg-js';
 

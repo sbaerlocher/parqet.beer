@@ -5,7 +5,7 @@
 
 <div
   class="inline-flex p-0.5 rounded-md"
-  style="background: var(--accent); border: 1px solid var(--border)"
+  style="background: var(--accent); border: 1px solid var(--border);"
 >
   <button
     class="px-2.5 py-1 rounded text-[11px] font-bold transition-all font-mono"

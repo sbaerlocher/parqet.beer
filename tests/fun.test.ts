@@ -1,12 +1,12 @@
-import { describe, it, expect, vi, afterEach, beforeEach } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import type { Beverage } from '../src/lib/data/beverages';
 import {
+  getAllBadges,
   getBeverageOfTheDay,
   getFunComparisons,
   getMilestoneBadge,
-  getAllBadges,
   getNextMilestone,
 } from '../src/lib/fun';
-import type { Beverage } from '../src/lib/data/beverages';
 
 const testBeverages: Beverage[] = [
   { name: 'Augustiner Helles', size: '500ml', price: 1.29, currency: 'EUR', country: 'DE' },

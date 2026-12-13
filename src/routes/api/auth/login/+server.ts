@@ -1,14 +1,15 @@
 // SPDX-License-Identifier: MIT
-import { redirect } from '@sveltejs/kit';
+
 import { env } from 'cloudflare:workers';
-import type { RequestHandler } from './$types';
-import { generateCodeVerifier, generateCodeChallenge, generateState } from '#lib/server/pkce';
+import { redirect } from '@sveltejs/kit';
 import {
   OAUTH_STATE_COOKIE,
   OAUTH_VERIFIER_COOKIE,
   requireAuthEnv,
   resolveOrigin,
 } from '#lib/server/auth';
+import { generateCodeChallenge, generateCodeVerifier, generateState } from '#lib/server/pkce';
+import type { RequestHandler } from './$types';
 
 export const GET: RequestHandler = async ({ cookies, url, request, locals }) => {
   // Already authenticated — skip the Parqet round-trip. Avoids burning a PKCE

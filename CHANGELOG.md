@@ -19,6 +19,9 @@ All notable changes documented here. Format: [Keep a Changelog](https://keepacha
 
 ### Changed
 
+- Lint and format run on Biome alone; ESLint, Prettier and their plugins are
+  gone. `pnpm lint` also checks import order, and the Biome a11y rules now
+  cover the Svelte markup.
 - Claude settings: shared permissions now live in `.claude/settings.json`,
   while `.claude/settings.local.json` is ignored. Back up local edits before
   pulling this change and restore them afterwards.
@@ -51,6 +54,9 @@ All notable changes documented here. Format: [Keep a Changelog](https://keepacha
 
 ### Changed
 
+- Lint and format run on Biome alone; ESLint, Prettier and their plugins are
+  gone. `pnpm lint` also checks import order, and the Biome a11y rules now
+  cover the Svelte markup.
 - pnpm version in DDE adapter reads from `package.json` via
   `corepack prepare --activate` (single source of truth).
 
@@ -80,6 +86,9 @@ All notable changes documented here. Format: [Keep a Changelog](https://keepacha
 
 ### Changed
 
+- Lint and format run on Biome alone; ESLint, Prettier and their plugins are
+  gone. `pnpm lint` also checks import order, and the Biome a11y rules now
+  cover the Svelte markup.
 - All inline `$locale === 'de' ? … : …` checks replaced with `$t.*` keys
   from the centralised i18n store (except tagline array selection and
   decorative eyebrow labels).
@@ -136,6 +145,9 @@ All notable changes documented here. Format: [Keep a Changelog](https://keepacha
 
 ### Changed
 
+- Lint and format run on Biome alone; ESLint, Prettier and their plugins are
+  gone. `pnpm lint` also checks import order, and the Biome a11y rules now
+  cover the Svelte markup.
 - `wrangler.jsonc` split into `env.preview` / `env.production` with
   environment-scoped KV namespaces, Secrets Store bindings, routes, and
   vars. Top-level config holds only local-dev placeholders.

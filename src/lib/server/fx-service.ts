@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 import { z } from 'zod';
-import { FX_FALLBACK, isUsableRates, SUPPORTED_CURRENCIES, type FxRates } from '../fx';
+import { FX_FALLBACK, type FxRates, isUsableRates, SUPPORTED_CURRENCIES } from '../fx';
 
 export type { FxRates } from '../fx';
 

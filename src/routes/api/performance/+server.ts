@@ -1,13 +1,14 @@
 // SPDX-License-Identifier: MIT
+
+import { env } from 'cloudflare:workers';
 import { error, json } from '@sveltejs/kit';
 import { z } from 'zod';
-import { env } from 'cloudflare:workers';
-import type { RequestHandler } from './$types';
-import { getPerformance, getPortfolios, ParqetAuthError } from '#lib/server/parqet-client';
-import { getCached } from '#lib/server/kv-cache';
-import { getRates } from '#lib/server/fx-service';
+import { type Currency, FX_FALLBACK, SUPPORTED_CURRENCIES } from '#lib/fx';
 import { clearSessionCookie, clearUserKv } from '#lib/server/auth';
-import { FX_FALLBACK, SUPPORTED_CURRENCIES, type Currency } from '#lib/fx';
+import { getRates } from '#lib/server/fx-service';
+import { getCached } from '#lib/server/kv-cache';
+import { getPerformance, getPortfolios, ParqetAuthError } from '#lib/server/parqet-client';
+import type { RequestHandler } from './$types';
 
 // Parqet portfolio IDs are short opaque strings; cap to avoid abuse.
 const PortfolioIdSchema = z

@@ -121,12 +121,7 @@ html {
 }
 
 body {
-  font-family:
-    'Space Grotesk',
-    'Inter',
-    system-ui,
-    -apple-system,
-    sans-serif;
+  font-family: 'Space Grotesk', 'Inter', system-ui, -apple-system, sans-serif;
   color: var(--ink);
   background: var(--paper);
   -webkit-font-smoothing: antialiased;

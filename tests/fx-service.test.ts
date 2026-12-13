@@ -1,11 +1,11 @@
-import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { FX_FALLBACK, isUsableRates, SUPPORTED_CURRENCIES } from '../src/lib/fx';
 import {
-  fetchRates,
-  getRates,
   FX_CACHE_KEY,
   FX_MAX_AGE_MS,
   FX_RETRY_MS,
+  fetchRates,
+  getRates,
 } from '../src/lib/server/fx-service';
 
 /** Minimal in-memory KV fake matching the subset of KVNamespace fx-service uses. */

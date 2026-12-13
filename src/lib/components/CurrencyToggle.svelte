@@ -1,13 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 <script lang="ts">
-  import { SUPPORTED_CURRENCIES, type Currency } from '#lib/data/beverages';
+  import { type Currency, SUPPORTED_CURRENCIES } from '#lib/data/beverages';
 
   let { currency = $bindable() }: { currency: Currency } = $props();
 </script>
 
 <div
   class="inline-flex p-0.5 rounded-md"
-  style="background: var(--accent); border: 1px solid var(--border)"
+  style="background: var(--accent); border: 1px solid var(--border);"
 >
   {#each SUPPORTED_CURRENCIES as c (c)}
     <button

@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: MIT -->
 <script lang="ts">
-  import type { Beverage } from '#lib/data/beverages';
   import { formatNumber } from '#lib/calculator';
+  import type { Beverage } from '#lib/data/beverages';
   import { locale, t } from '#lib/stores/locale';
 
   let {

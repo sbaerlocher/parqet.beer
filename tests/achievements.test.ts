@@ -1,12 +1,12 @@
-import { describe, it, expect } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import {
+  type AchievementInput,
   allAchievements,
+  dayIndex,
+  recordVisit,
+  streakFromDays,
   unlockedAchievements,
   unlockedIds,
-  dayIndex,
-  streakFromDays,
-  recordVisit,
-  type AchievementInput,
 } from '../src/lib/achievements';
 
 const NONE: AchievementInput = { portfolioValueEur: 0, beverageCount: 0, streakDays: 0 };

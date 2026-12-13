@@ -1,4 +1,4 @@
-import { test, expect, type Page } from '@playwright/test';
+import { expect, type Page, test } from '@playwright/test';
 
 // Mirrors `E2E_USER_ID` in `src/routes/__e2e__/fixtures.ts`.
 const E2E_USER_ID = 'e2e-user-1';

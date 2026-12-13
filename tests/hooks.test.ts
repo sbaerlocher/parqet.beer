@@ -1,7 +1,7 @@
-import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { handle } from '../src/hooks.server';
-import { setEnv } from './stubs/cloudflare-workers';
 import { createSessionCookie, SESSION_COOKIE } from '../src/lib/server/auth';
+import { setEnv } from './stubs/cloudflare-workers';
 
 const SESSION_SECRET = 'test-secret-at-least-32-characters-long!';
 
