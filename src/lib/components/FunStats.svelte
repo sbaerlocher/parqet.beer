@@ -28,6 +28,7 @@
   <div class="inline-flex gap-1 bg-amber-50 rounded-lg p-1 mt-3">
     {#each keys as key (key)}
       <button
+        type="button"
         class="px-3 py-1.5 rounded-md text-xs font-medium transition-all {selected === key
           ? 'bg-amber-600 text-white shadow-sm'
           : 'text-amber-600 hover:bg-amber-100'}"

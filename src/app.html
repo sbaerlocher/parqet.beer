@@ -25,12 +25,12 @@
     <meta name="twitter:description" content="Dein Portfolio in Bier umgerechnet.">
     <meta name="twitter:image" content="https://parqet.beer/og-image.png">
     <script>
-      (function () {
+      (() => {
         try {
-          var t = localStorage.getItem('theme');
+          let t = localStorage.getItem('theme');
           if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
           if (t === 'dark') document.documentElement.classList.add('dark');
-        } catch (e) {}
+        } catch {}
       })();
     </script>
     %sveltekit.head%

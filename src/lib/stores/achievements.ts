@@ -93,7 +93,7 @@ export const seenIds: ReadonlySet<AchievementId> = seen;
 export const newlyUnlocked: Readable<AchievementId[]> = derived(input, ($input) => {
   const fresh = unlockedIds($input).filter((id) => !seen.has(id));
   if (fresh.length > 0) {
-    fresh.forEach((id) => seen.add(id));
+    for (const id of fresh) seen.add(id);
     saveSeen(seen);
   }
   return fresh;

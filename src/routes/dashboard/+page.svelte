@@ -454,6 +454,7 @@
         <CurrencyToggle bind:currency />
         <!-- eye toggle -->
         <button
+          type="button"
           onclick={() => (showValue = !showValue)}
           class="inline-flex items-center justify-center w-[30px] h-7 rounded-md"
           style="background: var(--accent); border: 1px solid var(--border); color: var(--highlight); font-size: 13px"
@@ -539,6 +540,7 @@
             >
               {#each portfolios as p (p.id)}
                 <button
+                  type="button"
                   onclick={() => togglePortfolio(p.id)}
                   class="py-1.5 px-2.5 sm:px-3.5 rounded-full text-[12px] sm:text-[13px] font-semibold transition-all whitespace-nowrap inline-flex items-center gap-1 sm:gap-1.5 shrink-0"
                   style={selectedIds.has(p.id)
@@ -867,7 +869,11 @@
                 ></div>
                 <div class="relative flex items-center justify-between gap-2">
                   <div class="flex items-center gap-2 min-w-0">
-                    <button class="shrink-0 cursor-pointer" onclick={() => toggleFavorite(b.name)}>
+                    <button
+                      type="button"
+                      class="shrink-0 cursor-pointer"
+                      onclick={() => toggleFavorite(b.name)}
+                    >
                       <span style="font-size: 14px; opacity: {isFav ? 1 : 0.25}">
                         {isFav ? '\u2605' : '\u2606'}
                       </span>
@@ -945,6 +951,7 @@
               {@const isBotd = beverageOfTheDay?.beverage.name === b.name}
               {@const rowBg = isBotd ? 'rgba(217, 119, 6, 0.08)' : 'transparent'}
               <button
+                type="button"
                 class="px-1.5 py-2.5 text-center cursor-pointer transition-opacity hover:opacity-70"
                 style="border-bottom: 1px dashed var(--border); background: {rowBg}; border-left: none; border-right: none; border-top: none"
                 onclick={() => toggleFavorite(b.name)}

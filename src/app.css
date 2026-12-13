@@ -1,3 +1,5 @@
+@import 'tailwindcss';
+
 /* --- Local font faces --- */
 @font-face {
   font-family: 'Inter';
@@ -57,8 +59,6 @@
   font-display: swap;
   src: url('/fonts/JetBrainsMono-600.woff2') format('woff2');
 }
-
-@import 'tailwindcss';
 
 @custom-variant dark (&:where(.dark, .dark *));
 

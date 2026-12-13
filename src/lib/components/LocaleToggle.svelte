@@ -8,6 +8,7 @@
   style="background: var(--accent); border: 1px solid var(--border);"
 >
   <button
+    type="button"
     class="px-2.5 py-1 rounded text-[11px] font-bold transition-all font-mono"
     style={$locale === 'de'
       ? 'background: var(--card); color: var(--highlight)'
@@ -17,6 +18,7 @@
     DE
   </button>
   <button
+    type="button"
     class="px-2.5 py-1 rounded text-[11px] font-bold transition-all font-mono"
     style={$locale === 'en'
       ? 'background: var(--card); color: var(--highlight)'

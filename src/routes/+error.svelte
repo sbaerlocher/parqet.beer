@@ -31,11 +31,9 @@
   <div class="max-w-lg text-center flex-1 flex flex-col justify-center">
     <div class="text-8xl mb-4" aria-hidden="true">{emoji}</div>
 
-    <p
-      class="text-sm font-semibold tracking-widest uppercase text-amber-600 mb-3"
-      aria-label="{$t.errorStatusLabel} {page.status}"
-    >
-      {$t.errorStatusLabel} · {page.status}
+    <p class="text-sm font-semibold tracking-widest uppercase text-amber-600 mb-3">
+      {$t.errorStatusLabel} <span aria-hidden="true">·</span>
+      {page.status}
     </p>
 
     <h1 class="text-4xl sm:text-5xl font-bold text-amber-900 mb-4">{errorTitle}</h1>

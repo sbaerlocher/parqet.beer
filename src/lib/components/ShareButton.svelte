@@ -227,6 +227,7 @@
 </script>
 
 <button
+  type="button"
   class="share-tab inline-flex items-center gap-1.5 font-mono text-[10px] font-bold tracking-widest cursor-pointer transition-transform"
   style="padding: 5px 14px 6px; background: var(--amber-900, #78350f); color: #fef3c7; border: none; border-radius: 0 0 6px 6px; box-shadow: 0 3px 0 rgba(120, 53, 15, 0.2)"
   onclick={(e) => {
@@ -244,6 +245,7 @@
   button automatically. `onclose` fires for any close (ESC, form dismiss, or
   our explicit .close()) and is where we release the object URL.
 -->
+<!-- biome-ignore lint/a11y/useKeyWithClickEvents: backdrop click only; the native <dialog> already closes on ESC and manages focus -->
 <dialog
   bind:this={dialogRef}
   onclick={handleDialogClick}

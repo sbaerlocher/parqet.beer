@@ -4,6 +4,7 @@
 </script>
 
 <button
+  type="button"
   class="inline-flex items-center justify-center w-[30px] h-7 rounded-md transition-colors"
   style="background: var(--accent); border: 1px solid var(--border); color: var(--highlight); font-size: 13px"
   onclick={() => theme.toggle()}
