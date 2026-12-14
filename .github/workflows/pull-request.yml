@@ -32,7 +32,7 @@ jobs:
       actions: read
       contents: read
       security-events: write
-    uses: sbaerlocher/.github/.github/workflows/ci-js.yml@2026-12-11
+    uses: sbaerlocher/.github/.github/workflows/ci-js.yml@2026-12-14
     secrets: inherit
 
   changes:
@@ -65,7 +65,7 @@ jobs:
 
   code-analysis:
     name: SAST (CodeQL)
-    uses: sbaerlocher/.github/.github/workflows/security-code.yml@2026-12-11
+    uses: sbaerlocher/.github/.github/workflows/security-code.yml@2026-12-14
     permissions:
       contents: read
       security-events: write
@@ -142,10 +142,10 @@ jobs:
 
       - name: Secret scan
         if: always()
-        uses: sbaerlocher/.github/.github/actions/secret-scan@2026-12-11
+        uses: sbaerlocher/.github/.github/actions/secret-scan@2026-12-14
 
       - name: Evaluate needs
         if: always()
-        uses: sbaerlocher/.github/.github/actions/needs-gate@2026-12-11
+        uses: sbaerlocher/.github/.github/actions/needs-gate@2026-12-14
         with:
           needs: ${{ toJSON(needs) }}
