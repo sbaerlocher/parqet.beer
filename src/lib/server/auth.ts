@@ -89,9 +89,9 @@ const MIN_SESSION_SECRET_BYTES = 32;
  * Consumers should always route through this helper so new storage backends
  * can be added in one place.
  *
- * Only `env.production` binds the Secrets Store. Local runs (`pnpm dev`,
- * `pnpm preview`, e2e) use the top-level or `env.e2e` config and get a plain
- * string from `.dev.vars` or `vars`. A failing `.get()` propagates.
+ * Only the `production` mode in `cloudflare.config.ts` binds the Secrets Store.
+ * The development and e2e modes get a plain string from `.dev.vars` or the
+ * config. A failing `.get()` propagates.
  */
 export async function resolveSessionSecret(env: Cloudflare.Env): Promise<string> {
   const secret = env.SESSION_SECRET;

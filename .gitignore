@@ -2,6 +2,7 @@ node_modules
 .pnpm-store
 .svelte-kit
 .wrangler
+.cloudflare
 .dev.vars
 .env
 build

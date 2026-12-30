@@ -9,5 +9,5 @@ PARQET_CLIENT_ID=your-parqet-client-id-here
 # Minimum 32 bytes. Never commit this file.
 #
 # Local runs read it as a plain string from this file. Production binds
-# it via the Cloudflare Secrets Store instead (see wrangler.jsonc).
+# it via the Cloudflare Secrets Store instead (see cloudflare.config.ts).
 SESSION_SECRET=replace-with-32-plus-bytes-of-randomness
