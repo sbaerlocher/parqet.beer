@@ -183,7 +183,7 @@ src/
     ├── +layout.svelte
     ├── +page.svelte          # Landing
     ├── +error.svelte         # 404/500
-    ├── api/                  # OAuth, portfolios, performance, preferences
+    ├── api/                  # OAuth, portfolios, performance
     ├── dashboard/            # Auth-protected (`?demo=1` renders a public demo)
     └── privacy/
 tests/                        # Vitest unit & integration tests

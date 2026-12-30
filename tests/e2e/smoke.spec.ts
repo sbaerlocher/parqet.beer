@@ -27,6 +27,23 @@ test.describe('parqet.beer smoke', () => {
   test('privacy page is reachable', async ({ page }) => {
     await page.goto('/privacy');
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+
+    // Language neutral: only storage identifiers, which DE and EN share.
+    const main = page.locator('main');
+    for (const identifier of [
+      'performance:{userId}:{portfolioIds}',
+      'refresh_lock:{userId}',
+      'ratelimit:',
+      '__Host-auth_session',
+      '__Host-oauth_state',
+      'parqet-beer:selected-portfolios',
+      'visit-days',
+      'achievements-seen',
+    ]) {
+      await expect(main).toContainText(identifier);
+    }
+    await expect(main.locator('code', { hasText: /^theme$/ })).toBeVisible();
+    await expect(main).not.toContainText('user:{userId}');
   });
 
   test('locale toggle persists across reload', async ({ page }) => {

@@ -71,7 +71,11 @@
             </li>
             <li>
               <strong>Session-Cookie</strong> — Ein verschlüsseltes, httpOnly-Cookie (JWE), das
-              deine Session identifiziert. Kein Tracking.
+              deine Session identifiziert. Gültig 30 Tage. Kein Tracking.
+            </li>
+            <li>
+              <strong>IP-Adresse</strong> — Begrenzt die Anzahl der Anfragen bei Login-Versuchen und
+              nicht angemeldeten API-Aufrufen. Kann zudem in Protokollen stehen (Abschnitt 5).
             </li>
           </ul>
         </section>
@@ -81,27 +85,83 @@
             3. Wo wir Daten speichern
           </h2>
           <p class="leading-relaxed mb-3" style="color: var(--ink-soft);">
-            Alle Daten werden ausschliesslich in Cloudflare KV (Key-Value-Store) gespeichert,
-            betrieben von Cloudflare, Inc. (USA, mit Rechenzentren in der EU):
+            Serverseitig speichert die App deine Daten in Cloudflare KV (Key-Value-Store), betrieben
+            von Cloudflare, Inc. (USA, mit Rechenzentren in der EU). Dazu kommen Protokolle
+            (Abschnitt 5).
           </p>
           <ul
             class="list-disc list-outside ml-5 space-y-1 font-mono text-sm"
             style="color: var(--ink-soft);"
           >
-            <li><code>token:{'{userId}'}</code> — OAuth-Tokens, bis zum Ablauf</li>
-            <li><code>user:{'{userId}'}</code> — Nutzer-Info, TTL 1 Stunde</li>
+            <li>
+              <code>token:{'{userId}'}</code> — OAuth-Tokens, TTL 30 Tage, verlängert sich bei jedem
+              Token-Refresh
+            </li>
             <li><code>portfolios:{'{userId}'}</code> — Portfolio-Liste, TTL 1 Stunde</li>
-            <li><code>performance:{'{userId}'}</code> — Portfoliowert, TTL 15 Minuten</li>
+            <li>
+              <code>performance:{'{userId}'}:{'{portfolioIds}'}</code> — Portfoliowert und
+              Dividenden, TTL 15 Minuten
+            </li>
+            <li>
+              <code>refresh_lock:{'{userId}'}</code> — Sperre während eines Token-Refreshs,
+              höchstens 1 Minute
+            </li>
+            <li>
+              <code>ratelimit:{'{bereich}'}:{'{userId oder IP}'}:{'{zeitfenster}'}</code> —
+              Anfragezähler, TTL 2 Minuten
+            </li>
           </ul>
           <p class="text-sm mt-3" style="color: var(--muted);">
             Nach Ablauf der TTL werden die Einträge automatisch gelöscht. Beim Logout werden deine
-            Tokens sofort entfernt.
+            Tokens und Cache-Einträge sofort entfernt.
           </p>
         </section>
 
         <section class="mb-8">
           <h2 class="font-display font-bold text-xl text-amber-950 mb-3">
-            4. Woher die Daten kommen
+            4. Im Browser gespeichert
+          </h2>
+          <p class="leading-relaxed mb-3" style="color: var(--ink-soft);">Cookies:</p>
+          <ul
+            class="list-disc list-outside ml-5 space-y-1 font-mono text-sm"
+            style="color: var(--ink-soft);"
+          >
+            <li><code>__Host-auth_session</code> — Session, verschlüsselt, httpOnly, 30 Tage</li>
+            <li><code>__Host-oauth_state</code> — Nur beim Login, 10 Minuten</li>
+            <li><code>__Host-oauth_code_verifier</code> — Nur beim Login, 10 Minuten</li>
+            <li><code>locale</code> — Sprache, 1 Jahr</li>
+          </ul>
+          <p class="leading-relaxed mt-3 mb-3" style="color: var(--ink-soft);">localStorage:</p>
+          <ul
+            class="list-disc list-outside ml-5 space-y-1 font-mono text-sm"
+            style="color: var(--ink-soft);"
+          >
+            <li><code>theme</code> — Helles oder dunkles Design</li>
+            <li><code>locale</code> — Gewählte Sprache</li>
+            <li><code>parqet-beer:selected-portfolios</code> — IDs der ausgewählten Portfolios</li>
+            <li><code>parqet-beer:category</code> — Gewählte Getränkekategorie</li>
+            <li><code>parqet-beer:favorites</code> — Als Favorit markierte Getränke</li>
+            <li><code>parqet-beer:show-value</code> — Ob der Portfoliowert angezeigt wird</li>
+            <li><code>visit-days</code> — Tage deiner Besuche, für die Serie</li>
+            <li><code>achievements-seen</code> — Bereits freigeschaltete Erfolge</li>
+          </ul>
+          <p class="text-sm mt-3" style="color: var(--muted);">
+            Diese Einträge bleiben, bis du sie im Browser löschst. Dazu kommen Scroll-Positionen im
+            sessionStorage, bis du den Tab schliesst.
+          </p>
+        </section>
+
+        <section class="mb-8">
+          <h2 class="font-display font-bold text-xl text-amber-950 mb-3">5. Protokolle</h2>
+          <p class="leading-relaxed" style="color: var(--ink-soft);">
+            Cloudflare Workers Logs erfassen 10 % der Aufrufe inklusive Request-Metadaten (z. B.
+            IP-Adresse, aufgerufene URL und Browser-Kennung), einsehbar im Cloudflare-Dashboard.
+          </p>
+        </section>
+
+        <section class="mb-8">
+          <h2 class="font-display font-bold text-xl text-amber-950 mb-3">
+            6. Woher die Daten kommen
           </h2>
           <ul class="list-disc list-outside ml-5 space-y-2" style="color: var(--ink-soft);">
             <li>
@@ -121,7 +181,7 @@
         </section>
 
         <section class="mb-8">
-          <h2 class="font-display font-bold text-xl text-amber-950 mb-3">5. Was wir NICHT tun</h2>
+          <h2 class="font-display font-bold text-xl text-amber-950 mb-3">7. Was wir NICHT tun</h2>
           <ul class="list-disc list-outside ml-5 space-y-2" style="color: var(--ink-soft);">
             <li>Kein Tracking, keine Analytics, keine Cookies von Dritten</li>
             <li>Keine Weitergabe deiner Daten an Dritte</li>
@@ -132,16 +192,16 @@
         </section>
 
         <section class="mb-8">
-          <h2 class="font-display font-bold text-xl text-amber-950 mb-3">6. Deine Rechte</h2>
+          <h2 class="font-display font-bold text-xl text-amber-950 mb-3">8. Deine Rechte</h2>
           <p class="leading-relaxed" style="color: var(--ink-soft);">
-            Du kannst dich jederzeit abmelden (Logout) — damit werden deine Tokens sofort aus
-            unserem Storage entfernt. Den Zugriff von parqet.beer kannst du zusätzlich direkt in
-            deinen Parqet-Kontoeinstellungen widerrufen.
+            Du kannst dich jederzeit abmelden (Logout) — damit werden deine Tokens und
+            Cache-Einträge sofort aus unserem Storage entfernt. Den Zugriff von parqet.beer kannst
+            du zusätzlich direkt in deinen Parqet-Kontoeinstellungen widerrufen.
           </p>
         </section>
 
         <section class="mb-8">
-          <h2 class="font-display font-bold text-xl text-amber-950 mb-3">7. Open Source</h2>
+          <h2 class="font-display font-bold text-xl text-amber-950 mb-3">9. Open Source</h2>
           <p class="leading-relaxed" style="color: var(--ink-soft);">
             Der gesamte Quellcode ist öffentlich auf
             <a
@@ -195,7 +255,11 @@
             </li>
             <li>
               <strong>Session cookie</strong> — An encrypted, httpOnly cookie (JWE) that identifies
-              your session. No tracking.
+              your session. Valid for 30 days. No tracking.
+            </li>
+            <li>
+              <strong>IP address</strong> — Limits the number of requests for login attempts and API
+              calls that are not logged in. May also appear in logs (section 5).
             </li>
           </ul>
         </section>
@@ -203,27 +267,82 @@
         <section class="mb-8">
           <h2 class="font-display font-bold text-xl text-amber-950 mb-3">3. Where we store data</h2>
           <p class="leading-relaxed mb-3" style="color: var(--ink-soft);">
-            All data is stored exclusively in Cloudflare KV (key-value store), operated by
-            Cloudflare, Inc. (USA, with data centers in the EU):
+            On the server, the app stores your data in Cloudflare KV (key-value store), operated by
+            Cloudflare, Inc. (USA, with data centers in the EU). Logs are kept in addition (section
+            5).
           </p>
           <ul
             class="list-disc list-outside ml-5 space-y-1 font-mono text-sm"
             style="color: var(--ink-soft);"
           >
-            <li><code>token:{'{userId}'}</code> — OAuth tokens, until expiry</li>
-            <li><code>user:{'{userId}'}</code> — User info, TTL 1 hour</li>
+            <li>
+              <code>token:{'{userId}'}</code> — OAuth tokens, TTL 30 days, extended on every token
+              refresh
+            </li>
             <li><code>portfolios:{'{userId}'}</code> — Portfolio list, TTL 1 hour</li>
-            <li><code>performance:{'{userId}'}</code> — Portfolio value, TTL 15 minutes</li>
+            <li>
+              <code>performance:{'{userId}'}:{'{portfolioIds}'}</code> — Portfolio value and
+              dividends, TTL 15 minutes
+            </li>
+            <li>
+              <code>refresh_lock:{'{userId}'}</code> — Lock during a token refresh, at most 1 minute
+            </li>
+            <li>
+              <code>ratelimit:{'{scope}'}:{'{userId or IP}'}:{'{window}'}</code> — Request counter,
+              TTL 2 minutes
+            </li>
           </ul>
           <p class="text-sm mt-3" style="color: var(--muted);">
-            Entries are automatically deleted after TTL expires. Upon logout, your tokens are
-            removed immediately.
+            Entries are automatically deleted after TTL expires. Upon logout, your tokens and cache
+            entries are removed immediately.
           </p>
         </section>
 
         <section class="mb-8">
           <h2 class="font-display font-bold text-xl text-amber-950 mb-3">
-            4. Where the data comes from
+            4. Stored in your browser
+          </h2>
+          <p class="leading-relaxed mb-3" style="color: var(--ink-soft);">Cookies:</p>
+          <ul
+            class="list-disc list-outside ml-5 space-y-1 font-mono text-sm"
+            style="color: var(--ink-soft);"
+          >
+            <li><code>__Host-auth_session</code> — Session, encrypted, httpOnly, 30 days</li>
+            <li><code>__Host-oauth_state</code> — Only during login, 10 minutes</li>
+            <li><code>__Host-oauth_code_verifier</code> — Only during login, 10 minutes</li>
+            <li><code>locale</code> — Language, 1 year</li>
+          </ul>
+          <p class="leading-relaxed mt-3 mb-3" style="color: var(--ink-soft);">localStorage:</p>
+          <ul
+            class="list-disc list-outside ml-5 space-y-1 font-mono text-sm"
+            style="color: var(--ink-soft);"
+          >
+            <li><code>theme</code> — Light or dark theme</li>
+            <li><code>locale</code> — Selected language</li>
+            <li><code>parqet-beer:selected-portfolios</code> — IDs of the selected portfolios</li>
+            <li><code>parqet-beer:category</code> — Selected beverage category</li>
+            <li><code>parqet-beer:favorites</code> — Beverages marked as favourites</li>
+            <li><code>parqet-beer:show-value</code> — Whether the portfolio value is shown</li>
+            <li><code>visit-days</code> — Days you visited, for the streak</li>
+            <li><code>achievements-seen</code> — Achievements already unlocked</li>
+          </ul>
+          <p class="text-sm mt-3" style="color: var(--muted);">
+            These entries remain until you clear them in your browser. Scroll positions are kept in
+            sessionStorage until you close the tab.
+          </p>
+        </section>
+
+        <section class="mb-8">
+          <h2 class="font-display font-bold text-xl text-amber-950 mb-3">5. Logs</h2>
+          <p class="leading-relaxed" style="color: var(--ink-soft);">
+            Cloudflare Workers Logs capture 10% of requests including request metadata (e.g. IP
+            address, requested URL and user agent), visible in the Cloudflare dashboard.
+          </p>
+        </section>
+
+        <section class="mb-8">
+          <h2 class="font-display font-bold text-xl text-amber-950 mb-3">
+            6. Where the data comes from
           </h2>
           <ul class="list-disc list-outside ml-5 space-y-2" style="color: var(--ink-soft);">
             <li>
@@ -243,7 +362,7 @@
         </section>
 
         <section class="mb-8">
-          <h2 class="font-display font-bold text-xl text-amber-950 mb-3">5. What we do NOT do</h2>
+          <h2 class="font-display font-bold text-xl text-amber-950 mb-3">7. What we do NOT do</h2>
           <ul class="list-disc list-outside ml-5 space-y-2" style="color: var(--ink-soft);">
             <li>No tracking, no analytics, no third-party cookies</li>
             <li>No sharing of your data with third parties</li>
@@ -254,16 +373,16 @@
         </section>
 
         <section class="mb-8">
-          <h2 class="font-display font-bold text-xl text-amber-950 mb-3">6. Your rights</h2>
+          <h2 class="font-display font-bold text-xl text-amber-950 mb-3">8. Your rights</h2>
           <p class="leading-relaxed" style="color: var(--ink-soft);">
-            You can log out at any time — your tokens will be immediately removed from our storage.
-            You can additionally revoke access for parqet.beer directly in your Parqet account
-            settings.
+            You can log out at any time — your tokens and cache entries will be immediately removed
+            from our storage. You can additionally revoke access for parqet.beer directly in your
+            Parqet account settings.
           </p>
         </section>
 
         <section class="mb-8">
-          <h2 class="font-display font-bold text-xl text-amber-950 mb-3">7. Open source</h2>
+          <h2 class="font-display font-bold text-xl text-amber-950 mb-3">9. Open source</h2>
           <p class="leading-relaxed" style="color: var(--ink-soft);">
             The entire source code is publicly available on
             <a

@@ -31,16 +31,15 @@ Server (SvelteKit API Routes)
   ├── /api/auth/callback   → Token exchange + session
   ├── /api/auth/logout     → Delete session
   ├── /api/portfolios      → Parqet API proxy (cached 1h)
-  ├── /api/performance     → Parqet API proxy (cached 15min)
-  └── /api/preferences     → User preferences (KV)
+  └── /api/performance     → Parqet API proxy (cached 15min)
 
 Cloudflare KV
-  ├── token:{userId}       → OAuth tokens (TTL 30d)
-  ├── user:{userId}        → User info (TTL 1h)
-  ├── portfolios:{userId}  → Portfolio list (TTL 1h)
-  ├── performance:{userId} → Total value (TTL 15min)
-  ├── preferences:{userId} → Preferences
-  └── fx:rates             → ECB rates (no TTL — stale entry is the outage fallback)
+  ├── token:{userId}             → OAuth tokens (TTL 30d)
+  ├── portfolios:{userId}        → Portfolio list (TTL 1h)
+  ├── performance:{userId}:{ids} → Total value and dividends (TTL 15min)
+  ├── refresh_lock:{userId}      → Token refresh lock (TTL 60s)
+  ├── ratelimit:{bucket}:{id}:…  → Request counter, id = userId or IP (TTL 2min)
+  └── fx:rates                   → ECB rates (no TTL — stale entry is the outage fallback)
 ```
 
 ## Conventions
