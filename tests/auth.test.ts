@@ -160,14 +160,14 @@ describe('clearUserKv', () => {
     await clearUserKv(kv, 'u1');
 
     expect(kv.list).toHaveBeenCalledWith({ prefix: 'performance:u1:' });
-    // 4 fixed (token, user, portfolios, preferences) + 2 dynamic = 6 deletes
-    expect(deleteFn).toHaveBeenCalledTimes(6);
+    // 2 fixed (token, portfolios) + 2 dynamic = 4 deletes
+    expect(deleteFn).toHaveBeenCalledTimes(4);
     expect(deleteFn).toHaveBeenCalledWith('token:u1');
-    expect(deleteFn).toHaveBeenCalledWith('user:u1');
     expect(deleteFn).toHaveBeenCalledWith('portfolios:u1');
-    expect(deleteFn).toHaveBeenCalledWith('preferences:u1');
     expect(deleteFn).toHaveBeenCalledWith('performance:u1:abc');
     expect(deleteFn).toHaveBeenCalledWith('performance:u1:def');
+    expect(deleteFn).not.toHaveBeenCalledWith('user:u1');
+    expect(deleteFn).not.toHaveBeenCalledWith('preferences:u1');
   });
 
   it('handles users with no performance cache entries', async () => {
@@ -178,7 +178,7 @@ describe('clearUserKv', () => {
     } as unknown as KVNamespace;
 
     await clearUserKv(kv, 'u2');
-    expect(deleteFn).toHaveBeenCalledTimes(4); // only fixed keys (incl. token)
+    expect(deleteFn).toHaveBeenCalledTimes(2); // only fixed keys (incl. token)
   });
 
   it('does not throw when individual deletes fail', async () => {

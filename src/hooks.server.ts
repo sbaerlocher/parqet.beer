@@ -25,8 +25,7 @@ import { applySecurityHeaders } from '#lib/server/security-headers';
 //     resolved locale so SSR HTML ships the correct `<html lang>` attribute.
 //   - Frontend agent: read `event.locals.locale` in `+layout.server.ts` to
 //     seed the client-side i18n store. The cookie is the single source of
-//     truth; update it via `document.cookie = 'locale=en; path=/; max-age=...'`
-//     or a dedicated `/api/preferences` endpoint.
+//     truth; update it via `document.cookie = 'locale=en; path=/; max-age=...'`.
 const SUPPORTED_LOCALES = ['de', 'en'] as const;
 type SupportedLocale = (typeof SUPPORTED_LOCALES)[number];
 const DEFAULT_LOCALE: SupportedLocale = 'de';

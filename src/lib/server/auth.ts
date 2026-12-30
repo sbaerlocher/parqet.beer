@@ -180,12 +180,7 @@ export async function getTokens(kv: KVNamespace, userId: string): Promise<TokenD
  * session.
  */
 export async function clearUserKv(kv: KVNamespace, userId: string): Promise<void> {
-  const fixedKeys = [
-    `token:${userId}`,
-    `user:${userId}`,
-    `portfolios:${userId}`,
-    `preferences:${userId}`,
-  ];
+  const fixedKeys = [`token:${userId}`, `portfolios:${userId}`];
 
   // Performance cache uses dynamic keys like `performance:{userId}:{ids}`.
   const performanceList = await kv.list({ prefix: `performance:${userId}:` });

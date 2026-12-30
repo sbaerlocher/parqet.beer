@@ -55,11 +55,6 @@ export const GET: RequestHandler = async ({ url, cookies, request }) => {
     error(500, 'Failed to fetch user info');
   }
 
-  // Store user info in KV (1h TTL).
-  await env.PARQET_KV.put(`user:${userInfo.userId}`, JSON.stringify(userInfo), {
-    expirationTtl: 3600,
-  });
-
   // Store tokens in KV (30-day TTL) — tokens no longer live in the cookie.
   await storeTokens(env.PARQET_KV, userInfo.userId, {
     accessToken: tokens.access_token,
