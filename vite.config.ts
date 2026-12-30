@@ -1,4 +1,5 @@
 import { execFileSync } from 'node:child_process';
+import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import adapter from '@sveltejs/adapter-cloudflare';
 import { sveltekit } from '@sveltejs/kit/vite';
@@ -76,44 +77,67 @@ function dataUpdatedAt(): string {
   }
 }
 
-export default defineConfig({
-  plugins: [
-    tailwindcss(),
-    sveltekit({
-      preprocess: vitePreprocess(),
-      adapter: adapter(),
-      files: {
-        errorTemplate: 'src/error.html',
-      },
-      // SvelteKit computes SHA-256 hashes for every inline <script>/<style> it
-      // emits (hydration bootstrap + the theme-detection script in `app.html`)
-      // and injects a `<meta http-equiv="Content-Security-Policy">` tag per
-      // rendered page. This is the only practical way to cover SvelteKit's
-      // build-hashed hydration script whose content changes every deploy.
-      //
-      // `frame-ancestors` can't live in a meta CSP (spec); it stays in the
-      // HTTP-header CSP applied by `src/lib/server/security-headers.ts`.
-      csp: {
-        mode: 'hash',
-        directives: {
-          'default-src': ['self'],
-          'script-src': ['self'],
-          'style-src': ['self', 'unsafe-inline', 'https://fonts.googleapis.com'],
-          'img-src': ['self', 'data:', 'https:'],
-          'font-src': ['self', 'data:', 'https://fonts.gstatic.com'],
-          'connect-src': ['self', 'https://connect.parqet.com'],
-          'base-uri': ['self'],
-          'form-action': ['self', 'https://connect.parqet.com'],
-          'upgrade-insecure-requests': true,
+/**
+ * TLS for the e2e preview server, from the mkcert certificate that
+ * `scripts/e2e-certs.sh` writes. A missing file must fail loudly: without
+ * HTTPS the browser drops every `__Host-` cookie and the suite fails with
+ * misleading login errors.
+ */
+function e2eHttps() {
+  const cert = `${repoRoot}.certs/localhost.pem`;
+  const key = `${repoRoot}.certs/localhost-key.pem`;
+  if (!existsSync(cert) || !existsSync(key)) {
+    throw new Error('Run ./scripts/e2e-certs.sh first (pretest:e2e)');
+  }
+  return { cert: readFileSync(cert), key: readFileSync(key) };
+}
+
+export default defineConfig(({ command, mode, isPreview }) => {
+  // In dev the adapter resolves bindings from `process.env` only and never
+  // reads `.dev.vars` itself (`vite preview` does).
+  const devVars = `${repoRoot}.dev.vars`;
+  if (command === 'serve' && !isPreview && existsSync(devVars)) process.loadEnvFile(devVars);
+
+  return {
+    plugins: [
+      tailwindcss(),
+      sveltekit({
+        preprocess: vitePreprocess(),
+        adapter: adapter(),
+        files: {
+          errorTemplate: 'src/error.html',
         },
-      },
-    }),
-  ],
-  define: {
-    __DATA_UPDATED_AT__: JSON.stringify(dataUpdatedAt()),
-  },
-  server: {
-    // Leading dot also allows dde worktree hosts (`<suffix>.parqet.beer.test`).
-    allowedHosts: ['.parqet.beer.test'],
-  },
+        // SvelteKit computes SHA-256 hashes for every inline <script>/<style> it
+        // emits (hydration bootstrap + the theme-detection script in `app.html`)
+        // and injects a `<meta http-equiv="Content-Security-Policy">` tag per
+        // rendered page. This is the only practical way to cover SvelteKit's
+        // build-hashed hydration script whose content changes every deploy.
+        //
+        // `frame-ancestors` can't live in a meta CSP (spec); it stays in the
+        // HTTP-header CSP applied by `src/lib/server/security-headers.ts`.
+        csp: {
+          mode: 'hash',
+          directives: {
+            'default-src': ['self'],
+            'script-src': ['self'],
+            'style-src': ['self', 'unsafe-inline', 'https://fonts.googleapis.com'],
+            'img-src': ['self', 'data:', 'https:'],
+            'font-src': ['self', 'data:', 'https://fonts.gstatic.com'],
+            'connect-src': ['self', 'https://connect.parqet.com'],
+            'base-uri': ['self'],
+            'form-action': ['self', 'https://connect.parqet.com'],
+            'upgrade-insecure-requests': true,
+          },
+        },
+      }),
+    ],
+    define: {
+      __DATA_UPDATED_AT__: JSON.stringify(dataUpdatedAt()),
+    },
+    server: {
+      // Leading dot also allows dde worktree hosts (`<suffix>.parqet.beer.test`).
+      allowedHosts: ['.parqet.beer.test'],
+    },
+    ...(isPreview && mode === 'e2e' ? { preview: { https: e2eHttps() } } : {}),
+  };
 });

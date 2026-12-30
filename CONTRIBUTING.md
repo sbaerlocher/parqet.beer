@@ -82,16 +82,17 @@ pnpm test:e2e     # Playwright
 pnpm lint         # Biome lint + import order (CI enforced)
 pnpm format       # Biome format write
 pnpm build        # Build for Cloudflare Workers
-pnpm preview      # Wrangler preview against .svelte-kit/cloudflare
+pnpm preview      # Run the last build in workerd
 ```
 
-`pnpm preview` requires `pnpm build` to have been run first, because Wrangler
-reads from `.svelte-kit/cloudflare`.
+`pnpm preview` serves the last build output with that build's bindings. Build
+with `pnpm exec vite build --mode development` first: a plain `pnpm build` is a
+production build, whose Secrets Store secret does not exist locally, so every
+request would fail.
 
-`pnpm test:e2e` builds the app and serves it via
-`wrangler dev --local-protocol https` on a `CLOUDFLARE_ENV=e2e` build, so the suite exercises real
-Cloudflare bindings over HTTPS — both are required for the OAuth flow to work
-at all. Expect the build to run on every invocation.
+`pnpm test:e2e` builds the app with `vite build --mode e2e` and serves it via
+`vite preview`, so the suite exercises real Cloudflare bindings over HTTPS —
+both are required for the OAuth flow to work at all. Expect the build to run on every invocation.
 
 The suite additionally needs [mkcert](https://github.com/FiloSottile/mkcert):
 

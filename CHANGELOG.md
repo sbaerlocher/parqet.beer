@@ -32,6 +32,11 @@ All notable changes documented here. Format: [Keep a Changelog](https://keepacha
   handing root-owned files back on `project:down`.
 - README and CONTRIBUTING document the `just` recipes for the DDE path and no
   longer use `dde exec`, which is not a dde subcommand (`dde project:exec` is).
+- Deploy config moved from `wrangler.jsonc` to `cloudflare.config.ts`, which
+  adapter-cloudflare v10 requires. The Vite mode now selects the bindings
+  instead of `CLOUDFLARE_ENV`, deploys run `cf deploy --prebuilt`, and the
+  unused `preview` environment is gone. Forks move their IDs to the
+  `production` case and update the build commands in the Cloudflare dashboard.
 
 ### Removed
 

@@ -52,9 +52,9 @@ jobs:
               - 'src/**'
               - 'tests/e2e/**'
               - 'playwright.config.ts'
-              # The suite runs against the `CLOUDFLARE_ENV=e2e` build, so the
-              # bindings and mock URLs in `env.e2e` are part of its contract.
-              - 'wrangler.jsonc'
+              # The suite runs against the `--mode e2e` build, so the bindings
+              # and mock URLs of the `e2e` mode are part of its contract.
+              - 'cloudflare.config.ts'
               # `pretest:e2e` runs this to mint the TLS certificate the suite
               # serves over; if it breaks, the suite cannot start at all.
               - 'scripts/e2e-certs.sh'
