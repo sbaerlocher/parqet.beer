@@ -33,12 +33,21 @@ All notable changes documented here. Format: [Keep a Changelog](https://keepacha
 - README and CONTRIBUTING document the `just` recipes for the DDE path and no
   longer use `dde exec`, which is not a dde subcommand (`dde project:exec` is).
 
+### Removed
+
+- The unused `/api/preferences` endpoint and the `user:` KV entry, which was
+  written but never read.
+
 ### Fixed
 
 - Local login stayed anonymous and `/api/auth/callback` answered 503, because
   `.dev.vars.example` and `scripts/setup-fork.sh` only set `SESSION_SECRET_DEV`.
   Both now set `SESSION_SECRET`, and the unused `SESSION_SECRET_DEV` fallback
   is gone. Rename the key in an existing `.dev.vars`.
+- The privacy page now lists the actual storage locations and retention
+  periods, on the server and in the browser.
+- Cached portfolio data expires after 1 hour (portfolio list) and 15 minutes
+  (portfolio value) instead of twice that.
 
 ## [0.3.0] - 2026-04-22
 

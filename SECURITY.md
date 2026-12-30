@@ -52,9 +52,8 @@ reproducer and a request for a secure channel is enough to start.
   `HttpOnly`, `Secure`, `SameSite`)
 - The **rate limiter** and any auth/abuse mitigation in the SvelteKit server
   routes
-- **Cloudflare KV data handling** (`user:`, `portfolios:`, `performance:`,
-  `preferences:` keys) — including cache poisoning, cross-user leakage, and
-  TTL mishandling
+- **Cloudflare KV data handling** (`token:`, `portfolios:`, `performance:`
+  keys) — including cache poisoning, cross-user leakage, and TTL mishandling
 - Source code in this repository that touches any of the above
 
 ### Out of scope

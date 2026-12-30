@@ -35,11 +35,11 @@ describe('getCached', () => {
     expect(result).toEqual({ total: 42 });
     expect(fetcher).toHaveBeenCalledTimes(1);
     expect(kv.put).toHaveBeenCalledTimes(1);
-    // TTL safety margin: KV expirationTtl should be 2x requested.
+    // KV expiry matches the freshness window — stale entries are never served.
     expect(kv.put).toHaveBeenCalledWith(
       'key',
       expect.any(String),
-      expect.objectContaining({ expirationTtl: 120 })
+      expect.objectContaining({ expirationTtl: 60 })
     );
   });
 
