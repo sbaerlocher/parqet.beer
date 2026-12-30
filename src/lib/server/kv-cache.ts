@@ -22,7 +22,7 @@ export async function getCached<T>(
   // otherwise poison the cache for the whole TTL window.
   if (data !== null && data !== undefined) {
     await kv.put(key, JSON.stringify({ data, fetchedAt: Date.now() } satisfies CachedValue<T>), {
-      expirationTtl: ttlSeconds * 2,
+      expirationTtl: ttlSeconds,
     });
   }
 
