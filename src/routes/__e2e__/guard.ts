@@ -11,10 +11,10 @@ import { error } from '@sveltejs/kit';
  * all, so the guard throws 404 rather than 403: a 403 would confirm the
  * endpoint is there.
  *
- * `ENVIRONMENT` is set to `"e2e"` exclusively by the `env.e2e` block in
- * `wrangler.jsonc`, which is never deployed. `development`, `preview` and
- * `production` all carry a different value, and an env without bindings
- * (unit tests) fails the check too.
+ * `ENVIRONMENT` is set to `"e2e"` exclusively by the `e2e` mode in
+ * `cloudflare.config.ts`, which is never deployed. Every other mode carries a
+ * different value, and an env without bindings (unit tests) fails the check
+ * too.
  */
 export function assertE2e(): void {
   if (env.ENVIRONMENT !== 'e2e') {

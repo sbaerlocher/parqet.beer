@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import adapter from '@sveltejs/adapter-cloudflare';
 import { sveltekit } from '@sveltejs/kit/vite';
@@ -77,7 +77,22 @@ function dataUpdatedAt(): string {
   }
 }
 
-export default defineConfig(({ command, isPreview }) => {
+/**
+ * TLS for the e2e preview server, from the mkcert certificate that
+ * `scripts/e2e-certs.sh` writes. A missing file must fail loudly: without
+ * HTTPS the browser drops every `__Host-` cookie and the suite fails with
+ * misleading login errors.
+ */
+function e2eHttps() {
+  const cert = `${repoRoot}.certs/localhost.pem`;
+  const key = `${repoRoot}.certs/localhost-key.pem`;
+  if (!existsSync(cert) || !existsSync(key)) {
+    throw new Error('Run ./scripts/e2e-certs.sh first (pretest:e2e)');
+  }
+  return { cert: readFileSync(cert), key: readFileSync(key) };
+}
+
+export default defineConfig(({ command, mode, isPreview }) => {
   // In dev the adapter resolves bindings from `process.env` only and never
   // reads `.dev.vars` itself (`vite preview` does).
   const devVars = `${repoRoot}.dev.vars`;
@@ -123,5 +138,6 @@ export default defineConfig(({ command, isPreview }) => {
       // Leading dot also allows dde worktree hosts (`<suffix>.parqet.beer.test`).
       allowedHosts: ['.parqet.beer.test'],
     },
+    ...(isPreview && mode === 'e2e' ? { preview: { https: e2eHttps() } } : {}),
   };
 });
