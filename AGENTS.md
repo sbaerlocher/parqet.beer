@@ -71,7 +71,7 @@ This project has a `.dde/config.yml`.
 dde project:up                            # Start container (runs pnpm install via adapter)
 dde project:exec pnpm dev --host 0.0.0.0  # Dev server (already runs via docker-compose command)
 dde project:exec pnpm build               # Build for CF Workers
-dde project:exec pnpm preview             # Wrangler against .svelte-kit/cloudflare — requires build first
+dde project:exec pnpm preview             # Last build in workerd — requires a development build first
 dde project:exec pnpm check               # TypeScript + Svelte check
 dde project:exec pnpm check:watch         # svelte-check in watch mode
 dde project:exec pnpm test                # Vitest
@@ -105,23 +105,29 @@ Not an agent path — see `CONTRIBUTING.md` § Setup.
 
 - **Svelte 5 Runes**: `$state`, `$derived`, `$effect`, `$props` — not Svelte 4 syntax (`export let`, reactive `$:`)
 - **Tailwind v4**: No `tailwind.config.js` — config via CSS (`@import "tailwindcss"` in `src/app.css`)
-- **`pnpm preview`** requires `pnpm build` first (Wrangler reads `.svelte-kit/cloudflare`)
+- **The Vite mode selects the bindings** in `cloudflare.config.ts`:
+  `production` (default of `vite build`), `e2e`, anything else gets no live
+  IDs. `cf deploy --prebuilt --mode production` refuses a build made in another
+  mode.
+- **`pnpm preview`** serves the last build with that build's mode. Run
+  `pnpm exec vite build --mode development` first: a production build expects
+  the Secrets Store, which is empty locally, so every request answers 500.
+- **`.dev.vars` only reaches bindings declared as `bindings.secret()`.** In dev
+  the adapter reads them from `process.env`, so `vite.config.ts` loads the file.
 - **E2E runs against the built worker over HTTPS**, not `vite dev`:
-  `pnpm test:e2e` boots `CLOUDFLARE_ENV=e2e pnpm build` and then
-  `wrangler dev --local-protocol https --upstream-protocol https` on port 4173. The generated config pins the upstream to `http`, which would yield
-  `http://` OAuth redirect URIs. The Wrangler environment is fixed at build
-  time (adapter-cloudflare v9 + Cloudflare Vite plugin); `--env` on
-  `wrangler dev`/`deploy` no longer switches bindings. Both parts are
-  load-bearing — `hooks.server.ts` only
+  `pnpm test:e2e` runs `vite build --mode e2e` and then
+  `vite preview --mode e2e` on port 4173, with the certificate from `.certs/`.
+  Both HTTPS and the built worker are load-bearing — `hooks.server.ts` only
   runs auth logic when `PARQET_KV` _and_ `SESSION_SECRET` are bound, and the
   `__Host-` cookie prefix implies `Secure`, which browsers drop over plain
   HTTP. Consequence: each e2e run pays for a build first.
 - **The OAuth mocks live in the app**, under `src/routes/__e2e__/` (authorize,
-  token, user, portfolios, performance, fx). `env.e2e` in `wrangler.jsonc` points
-  `PARQET_*_URL` and `FX_API_URL` back at them, so there is no second server and no extra TLS
-  cert. Every one of those routes calls `assertE2e()` first and 404s unless
-  `ENVIRONMENT === "e2e"` — a value only `env.e2e` ever sets. When adding a
-  route there, the guard call comes before any other statement.
+  token, user, portfolios, performance, fx). The `e2e` mode in
+  `cloudflare.config.ts` points `PARQET_*_URL` and `FX_API_URL` back at them, so
+  there is no second server and no extra TLS cert. Every one of those routes
+  calls `assertE2e()` first and 404s unless `ENVIRONMENT === "e2e"` — a value
+  only the `e2e` mode ever sets. When adding a route there, the guard call comes
+  before any other statement.
 - **`mkcert` is required for `pnpm test:e2e`.** `pretest:e2e` generates a
   certificate into `.certs/` (gitignored) via `scripts/e2e-certs.sh`. A
   self-signed certificate does not work: the worker calls its own token
@@ -145,10 +151,10 @@ Not an agent path — see `CONTRIBUTING.md` § Setup.
 ## Environment Variables
 
 See `.dev.vars.example` for local development. `PARQET_CLIENT_ID` is a public
-PKCE client ID, not a secret; it is set as a variable in `wrangler.jsonc` and
-in `.dev.vars` locally. `SESSION_SECRET` is a secret, read from `.dev.vars`
+PKCE client ID, not a secret; it is set as a variable in `cloudflare.config.ts`
+and in `.dev.vars` locally. `SESSION_SECRET` is a secret, read from `.dev.vars`
 locally and provided through the Cloudflare Secrets Store binding in
-`wrangler.jsonc` in production.
+`cloudflare.config.ts` in production.
 
 - `PARQET_CLIENT_ID` — public OAuth App Client ID
 - `SESSION_SECRET` — 32+ byte secret for JWE session cookies

@@ -3,9 +3,9 @@
 # parqet.beer fork setup
 # ----------------------
 # Bootstraps a fresh fork of parqet.beer for your own Cloudflare account:
-#   - creates two KV namespaces (preview + production)
+#   - creates the production KV namespace
 #   - generates a SESSION_SECRET for local development
-#   - prints next-step instructions for editing wrangler.jsonc
+#   - prints next-step instructions for editing cloudflare.config.ts
 #
 # Safe to re-run: existing `.dev.vars` is never overwritten.
 
@@ -50,7 +50,7 @@ cd "$REPO_ROOT"
 # output, errors) goes to stderr so the user still sees what's happening
 # without corrupting the captured value. Earlier revisions printed the
 # progress banner on stdout and the caller ended up with
-# "Creating KV namespace: ... id = \"abcd\"" glued into wrangler.jsonc.
+# "Creating KV namespace: ... id = \"abcd\"" glued into the config.
 create_kv() {
   local title="$1"
   printf '\n--> Creating KV namespace: %s\n' "$title" >&2
@@ -81,7 +81,6 @@ create_kv() {
   printf '%s' "$id"
 }
 
-PREVIEW_ID="$(create_kv parqet-beer-preview || true)"
 PROD_ID="$(create_kv parqet-beer-production || true)"
 
 # ---- SESSION_SECRET -----------------------------------------------------
@@ -113,23 +112,19 @@ cat <<'NEXT'
    - Redirect URI (local):  http://localhost:5173/api/auth/callback
    - Redirect URI (prod):   https://YOUR-DOMAIN/api/auth/callback
    Copy the Client ID into `.dev.vars` (PARQET_CLIENT_ID) and into
-   wrangler.jsonc under env.preview.vars.PARQET_CLIENT_ID and
-   env.production.vars.PARQET_CLIENT_ID.
+   cloudflare.config.ts as PARQET_CLIENT_ID of the `production` case.
 
-2. Replace the KV namespace IDs in wrangler.jsonc with the values below. The
-   checked-in production config also contains this repo's Secrets Store ID,
-   OAuth client ID, and domain; replace those for your fork too (steps 1, 3, 4).
+   All values below belong to that `production` case. It is checked in with this
+   repo's KV ID, Secrets Store ID, OAuth client ID, and domain; replace all four
+   for your fork (steps 1 to 4).
+
+2. Replace the PARQET_KV namespace ID:
 NEXT
 
-if [ -n "${PREVIEW_ID:-}" ]; then
-  printf '     env.preview.kv_namespaces[0].id    = "%s"\n' "$PREVIEW_ID"
-else
-  printf '     env.preview.kv_namespaces[0].id    = (run: wrangler kv namespace create parqet-beer-preview)\n'
-fi
 if [ -n "${PROD_ID:-}" ]; then
-  printf '     env.production.kv_namespaces[0].id = "%s"\n' "$PROD_ID"
+  printf '     PARQET_KV id = "%s"\n' "$PROD_ID"
 else
-  printf '     env.production.kv_namespaces[0].id = (run: wrangler kv namespace create parqet-beer-production)\n'
+  printf '     PARQET_KV id = (run: wrangler kv namespace create parqet-beer-production)\n'
 fi
 
 cat <<'NEXT'
@@ -139,17 +134,16 @@ cat <<'NEXT'
      openssl rand -base64 32 | wrangler secrets-store secret \
        create <store-id> --name parqet_beer_session_secret \
        --scopes workers --remote
-   Copy the store ID into env.production.secrets_store_secrets[0].store_id.
+   Copy the store ID into the storeId of SESSION_SECRET.
 
-4. Set your custom domain in env.production.routes[0].pattern.
+4. Set your custom domain in domains.
 
 5. Configure the Cloudflare Workers Git integration in your Cloudflare
-   dashboard to deploy this fork when you push to `main`. Set the production
-   deploy command to
-   `CLOUDFLARE_ENV=production pnpm build && pnpm exec wrangler deploy`; use
-   `CLOUDFLARE_ENV=preview pnpm build && pnpm exec wrangler deploy` for
-   preview branches. No GitHub
-   Actions deploy workflow is needed.
+   dashboard to deploy this fork when you push to `main`:
+   - Build command:   pnpm build
+   - Deploy command:  pnpm exec cf deploy --prebuilt --mode production
+   - Other branches:  pnpm exec cf workers versions create --prebuilt --mode production
+   No GitHub Actions deploy workflow is needed.
 
 6. pnpm install && pnpm dev
 ============================================
