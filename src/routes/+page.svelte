@@ -115,7 +115,7 @@
             style="padding: 14px 22px; font-size: 15px; border-radius: 10px;"
           >
             <img
-              src="https://developer.parqet.com/img/parqet-icon-trans.svg"
+              src="/parqet-icon-trans.svg"
               alt=""
               aria-hidden="true"
               style="width: 20px; height: 20px;"

@@ -10,6 +10,21 @@ test.describe('parqet.beer smoke', () => {
     await expect(page.getByTestId('hero-cta')).toBeVisible();
   });
 
+  test('landing page requests nothing from third-party hosts', async ({ page, baseURL }) => {
+    const hosts = new Set<string>();
+    page.on('request', (request) => {
+      const url = new URL(request.url());
+      if (url.protocol.startsWith('http')) hosts.add(url.host);
+    });
+    await page.goto('/', { waitUntil: 'networkidle' });
+    expect([...hosts]).toEqual([new URL(baseURL ?? page.url()).host]);
+    // A missing icon would still be a same-origin request, so check it loaded.
+    const icon = page.getByTestId('hero-cta').locator('img');
+    await expect
+      .poll(() => icon.evaluate((img: HTMLImageElement) => img.naturalWidth))
+      .toBeGreaterThan(0);
+  });
+
   test('landing page exposes OG meta tags', async ({ page }) => {
     await page.goto('/');
     const ogImage = page.locator('meta[property="og:image"]');

@@ -66,8 +66,9 @@
             </li>
             <li>
               <strong>Portfolio-Daten</strong> — Gesamtwert, Dividenden der letzten 12 Monate,
-              Portfoliowährung und Liste deiner Portfolios. Keine einzelnen Positionen, keine
-              Transaktionen, keine Historie.
+              Portfoliowährung und Liste deiner Portfolios. Zur Berechnung des Gesamtwerts liest der
+              Server die einzelnen Positionen deines Portfolios aus; sie werden dabei nur gelesen
+              und nicht gespeichert. Transaktionen und Historie rufen wir nicht ab.
             </li>
             <li>
               <strong>Session-Cookie</strong> — Ein verschlüsseltes, httpOnly-Cookie (JWE), das
@@ -250,8 +251,9 @@
             </li>
             <li>
               <strong>Portfolio data</strong> — Total value, dividends over the last 12 months,
-              portfolio currency and list of your portfolios. No individual positions, no
-              transactions, no history.
+              portfolio currency and list of your portfolios. To compute the total value, the server
+              reads the individual positions in your portfolio; they are read only and never stored.
+              We do not fetch transactions or history.
             </li>
             <li>
               <strong>Session cookie</strong> — An encrypted, httpOnly cookie (JWE) that identifies

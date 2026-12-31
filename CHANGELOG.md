@@ -51,6 +51,10 @@ All notable changes documented here. Format: [Keep a Changelog](https://keepacha
   is gone. Rename the key in an existing `.dev.vars`.
 - The privacy page now lists the actual storage locations and retention
   periods, on the server and in the browser.
+- The privacy page now states that the server reads individual positions to
+  compute the total value, without storing them.
+- The landing page serves the Parqet icon itself instead of loading it from
+  `developer.parqet.com`, which exposed every visitor's IP address there.
 - Cached portfolio data expires after 1 hour (portfolio list) and 15 minutes
   (portfolio value) instead of twice that.
 
